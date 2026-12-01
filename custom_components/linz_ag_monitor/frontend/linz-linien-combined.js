@@ -2200,6 +2200,22 @@ class LinzMonitorCombined extends HTMLElement {
     ctx.globalAlpha = 1;
   }
 
+  /* Abweichung bei Lightdot: kräftige Ziffern (6x7, Striche 2 Punkte) – kleiner als die Minuten (13 Punkte),
+     aber im selben kräftigen Stil. Vorzeichen + / - ebenfalls 2 Punkte dick. Liefert die Breite. */
+  _lwDelayLD(list, x, y, str) {
+    let cx = x;
+    const put = (px, py) => { if (list) list.push([px, py]); };
+    for (const ch of Array.from(str)) {
+      if (ch === "+") { for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) { put(cx + i, y + 2 + k); put(cx + 2 + k, y + i); } cx += 7; continue; }
+      if (ch === "-") { for (let i = 0; i < 5; i++) for (let k = 0; k < 2; k++) put(cx + i, y + 2 + k + 1); cx += 6; continue; }
+      const g = LW_BOLD[ch];
+      if (!g) continue;
+      if (list) g.forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === "#") put(cx + rx, y + ry); });
+      cx += 7;
+    }
+    return cx - x - 1;
+  }
+
   /* Abweichung in kleiner 3x5-Schrift: Zahl und Vorzeichen in der Farbe (Liste "list"),
      Klammern in der Farbe der Abfahrt ("bracketList"). Liefert die Breite. list = null: nur messen. */
   _lwTiny(list, x, y, str, bracketList) {
@@ -2275,7 +2291,7 @@ class LinzMonitorCombined extends HTMLElement {
       else right = width(r.time.n, true) + (r.time.unit ? width(r.time.unit, false) + 2 : 0);
       // Abweichung vom Fahrplan vor der Abfahrt: "(+4)" rot, "(-2)" blau
       const dTxt = r.time.delay ? `${r.time.delay > 0 ? "+" : "-"}${Math.abs(r.time.delay)}` : "";   // ohne Klammern
-      if (dTxt) right += this._lwTiny(null, 0, 0, dTxt) + 3;
+      if (dTxt) right += (G.ld ? this._lwDelayLD(null, 0, 0, dTxt) + 4 : this._lwTiny(null, 0, 0, dTxt) + 3);
       // Warndreieck nur, solange der Hinweis bzw. "Fahrt fällt aus!" angezeigt wird – nicht beim Ziel.
       // Platz dafür wird in solchen Zeilen immer freigehalten, damit das Ziel nicht springt.
       const canWarn = r.cancelled || r.segments.some(sg => sg.ticker);
@@ -2318,7 +2334,9 @@ class LinzMonitorCombined extends HTMLElement {
       } else {
         const wu = r.time.unit ? width(r.time.unit, false) + 2 : 0;
         let tx = ox + G.cols - right;
-        if (dTxt) tx += this._lwTiny(r.time.delay > 0 ? lates : earlies, tx, oy + G.tinyY, dTxt, numL) + 3;   // klein, unten bündig
+        if (dTxt) tx += G.ld
+          ? this._lwDelayLD(r.time.delay > 0 ? lates : earlies, tx, oy + 6, dTxt) + 4             // Lightdot: kräftige Ziffern 7 Punkte hoch, unten bündig
+          : this._lwTiny(r.time.delay > 0 ? lates : earlies, tx, oy + G.tinyY, dTxt, numL) + 3;   // klein, unten bündig
         this._lwText(numL, tx, oy, r.time.n, true);
         if (r.time.unit) this._lwText(numL, ox + G.cols - wu + 2, oy, r.time.unit, false);
       }
