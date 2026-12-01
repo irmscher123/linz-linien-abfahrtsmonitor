@@ -295,9 +295,6 @@ const LW_TINY = {
   "9":["###","# #","###","  #","###"], "+":["   "," # ","###"," # ","   "], "-":["   ","   ","###","   ","   "],
   "(":[" #","# ","# ","# "," #"], ")":["# "," #"," #"," #","# "],
 };
-// Lightdot 13x9 (presidentmendes, CC BY-SA 3.0) – 13 Punkte hoch, je Zeichen [Breite, 13 Zeilen als Bits, links = höchstes Bit]
-// ergänzt: ä ö ü Ä Ö Ü ß , / ° &
-const LW_LD = {" ":[4,0,0,0,0,0,0,0,0,0,0,0,0,0],"!":[4,14,14,14,14,14,14,14,14,14,14,0,14,14],"$":[9,48,252,510,438,432,508,254,54,54,438,510,252,48],"(":[6,30,62,56,56,56,56,56,56,56,56,56,62,30],")":[6,60,62,14,14,14,14,14,14,14,14,14,62,60],"*":[9,0,0,438,252,120,48,120,252,438,0,0,0,0],"+":[7,0,0,0,0,24,24,126,126,24,24,0,0,0],"-":[5,0,0,0,0,0,0,30,30,0,0,0,0,0],".":[4,0,0,0,0,0,0,0,0,0,0,0,14,14],"0":[10,508,1022,910,910,910,910,910,910,910,910,910,1022,508],"1":[6,14,30,62,62,14,14,14,14,14,14,14,14,14],"2":[10,508,1022,910,14,14,28,56,112,224,448,896,1022,1022],"3":[10,1020,1022,14,14,14,1020,1020,14,14,14,14,1022,1020],"4":[10,924,924,924,924,924,924,924,924,1022,1022,28,28,28],"5":[10,1022,1022,896,896,896,1020,1022,14,14,14,14,1022,1020],"6":[10,510,1022,896,896,896,1020,1022,910,910,910,910,1022,508],"7":[10,1022,1022,14,14,28,56,112,112,112,112,112,112,112],"8":[10,508,1022,910,910,910,508,508,910,910,910,910,1022,508],"9":[10,508,1022,910,910,910,1022,510,14,14,14,910,1022,508],":":[4,0,0,0,14,14,0,0,0,14,14,0,0,0],"<":[7,0,0,0,0,14,28,56,112,56,28,14,0,0],">":[7,0,0,0,0,112,56,28,14,28,56,112,0,0],"A":[10,508,1022,910,910,910,1022,1022,910,910,910,910,910,910],"B":[10,1020,1022,910,910,910,1020,1020,910,910,910,910,1022,1020],"C":[10,508,1022,910,910,896,896,896,896,896,910,910,1022,508],"D":[10,1020,1022,910,910,910,910,910,910,910,910,910,1022,1020],"E":[10,1022,1022,896,896,896,1016,1016,896,896,896,896,1022,1022],"F":[10,1022,1022,896,896,896,1016,1016,896,896,896,896,896,896],"G":[10,508,1022,910,896,896,958,958,910,910,910,910,1022,508],"H":[10,910,910,910,910,910,1022,1022,910,910,910,910,910,910],"I":[4,14,14,14,14,14,14,14,14,14,14,14,14,14],"J":[10,14,14,14,14,14,14,14,14,910,910,910,1022,508],"K":[10,910,910,910,924,952,1008,992,960,992,1008,952,924,910],"L":[10,896,896,896,896,896,896,896,896,896,896,896,1022,1022],"M":[10,910,990,1022,1022,942,910,910,910,910,910,910,910,910],"N":[10,910,910,974,1006,1022,958,926,910,910,910,910,910,910],"O":[10,508,1022,910,910,910,910,910,910,910,910,910,1022,508],"P":[10,1020,1022,910,910,910,1022,1020,896,896,896,896,896,896],"Q":[10,508,1022,910,910,910,910,910,910,910,902,954,988,494],"R":[10,1020,1022,910,910,910,1020,1020,910,910,910,910,910,910],"S":[10,508,1022,910,896,896,1020,510,14,14,14,910,1022,508],"T":[10,1022,1022,112,112,112,112,112,112,112,112,112,112,112],"U":[10,910,910,910,910,910,910,910,910,910,910,910,1022,508],"V":[10,910,910,910,910,910,910,910,910,910,910,476,248,112],"W":[10,910,910,910,910,910,910,910,910,942,942,1022,476,136],"X":[10,910,910,910,910,910,476,112,476,910,910,910,910,910],"Y":[10,910,910,910,910,910,910,476,248,112,112,112,112,112],"Z":[10,1022,1022,14,14,28,56,112,224,448,896,896,1022,1022],"a":[9,0,0,0,508,510,14,254,510,462,462,462,510,254],"b":[9,448,448,448,508,510,462,462,462,462,462,462,510,508],"c":[9,0,0,0,252,510,462,448,448,448,448,462,510,252],"d":[9,14,14,14,254,510,462,462,462,462,462,462,510,254],"e":[9,0,0,0,252,510,462,462,462,510,510,448,510,254],"f":[9,126,254,448,448,448,508,508,448,448,448,448,448,448],"g":[9,0,0,0,250,510,462,462,510,254,14,14,510,508],"h":[9,448,448,448,508,510,462,462,462,462,462,462,462,462],"i":[4,14,14,0,14,14,14,14,14,14,14,14,14,14],"j":[6,14,14,0,14,14,14,14,14,14,14,14,62,60],"k":[10,896,896,896,924,952,1008,992,960,992,1008,952,924,910],"l":[4,14,14,14,14,14,14,14,14,14,14,14,14,14],"m":[9,0,0,0,438,510,510,438,438,438,438,438,438,438],"n":[9,0,0,0,380,510,494,462,462,462,462,462,462,462],"o":[9,0,0,0,252,510,462,462,462,462,462,462,510,252],"p":[9,0,0,0,508,510,462,462,462,462,510,508,448,448],"q":[9,0,0,0,254,510,462,462,462,462,510,254,14,14],"r":[8,0,0,0,190,254,240,224,224,224,224,224,224,224],"s":[9,0,0,0,254,510,448,448,252,126,14,14,510,508],"t":[8,56,56,56,254,254,56,56,56,56,56,56,62,30],"u":[9,0,0,0,462,462,462,462,462,462,462,510,510,246],"v":[9,0,0,0,462,462,462,462,462,462,462,252,120,48],"w":[9,0,0,0,390,390,390,390,390,390,438,438,510,204],"x":[9,0,0,0,462,462,462,204,120,252,462,462,462,462],"y":[10,0,0,0,910,910,910,910,476,248,112,112,112,112],"z":[9,0,0,0,510,510,14,28,56,112,224,448,510,510],"À":[10,224,112,0,508,1022,910,910,910,1022,1022,910,910,910],"Á":[10,56,112,0,508,1022,910,910,910,1022,1022,910,910,910],"Ã":[10,100,152,0,508,1022,910,910,910,1022,1022,910,910,910],"Ç":[10,508,1022,910,910,896,896,896,910,910,1022,508,112,224],"È":[10,224,112,0,1022,1022,896,896,1016,1016,896,896,1022,1022],"É":[10,56,112,0,1022,1022,896,896,1016,1016,896,896,1022,1022],"Ê":[10,112,136,0,1022,1022,896,896,1016,1016,896,896,1022,1022],"Ì":[5,28,14,0,14,14,14,14,14,14,14,14,14,14],"Í":[5,14,28,0,28,28,28,28,28,28,28,28,28,28],"Ò":[10,224,112,0,508,1022,910,910,910,910,910,910,1022,508],"Ó":[10,56,112,0,508,1022,910,910,910,910,910,910,1022,508],"Ô":[10,112,136,0,508,1022,910,910,910,910,910,910,1022,508],"Õ":[10,100,152,0,508,1022,910,910,910,910,910,910,1022,508],"Ù":[10,224,112,0,910,910,910,910,910,910,910,910,1022,508],"Ú":[10,56,112,0,910,910,910,910,910,910,910,910,1022,508],"à":[9,96,48,0,508,510,14,254,510,462,462,462,510,254],"á":[9,24,48,0,508,510,14,254,510,462,462,462,510,254],"ã":[9,100,152,0,508,510,14,254,510,462,462,462,510,254],"ç":[9,0,0,0,252,510,462,448,448,462,510,252,48,96],"è":[9,96,48,0,252,510,462,462,462,510,510,448,510,254],"é":[9,24,48,0,252,510,462,462,462,510,510,448,510,254],"ê":[9,48,72,0,252,510,462,462,462,510,510,448,510,254],"ì":[4,12,6,0,14,14,14,14,14,14,14,14,14,14],"í":[4,6,12,0,14,14,14,14,14,14,14,14,14,14],"ò":[9,96,48,0,252,510,462,462,462,462,462,462,510,252],"ó":[9,24,48,0,252,510,462,462,462,462,462,462,510,252],"ô":[9,48,72,0,252,510,462,462,462,462,462,462,510,252],"ù":[9,96,48,0,462,462,462,462,462,462,462,510,510,246],"ú":[9,24,48,0,462,462,462,462,462,462,462,510,510,246],"ä":[9,204,204,0,508,510,14,254,510,462,462,462,510,254],"ö":[9,204,204,0,252,510,462,462,462,462,462,462,510,252],"ü":[9,204,204,0,462,462,462,462,462,462,462,510,510,246],"Ä":[10,396,396,508,1022,910,910,1022,1022,910,910,910,910,910],"Ö":[10,396,396,508,1022,910,910,910,910,910,910,910,1022,508],"Ü":[10,396,396,910,910,910,910,910,910,910,910,910,1022,508],"ß":[9,248,508,462,462,476,472,460,454,455,455,479,478,448],",":[4,0,0,0,0,0,0,0,0,0,7,7,3,6],"/":[10,14,28,28,56,56,112,112,112,224,224,448,448,896],"°":[5,14,27,27,14,0,0,0,0,0,0,0,0,0],"&":[10,480,1008,816,816,1008,486,1014,828,796,830,1022,486,0]};
 
 // Kurznamen nur für die Haltestellen-Anzeige (DFI) – die anderen Designs schreiben aus
 const STELE_DEST_SHORT = [
@@ -433,13 +430,6 @@ class LinzMonitorIrmscherEditorV11 extends HTMLElement {
         <div class="grid-2">
           ${col("led_color", "💡 LED-Schrift (Ziel)", "#ff9900")}
           ${col("led_num_color", "🔢 Linie &amp; Abfahrt", "#ffffff")}
-        </div>
-        <div class="form-row">
-          <label>🔠 Schrift der Tafel</label>
-          <select id="led_font" class="std-input">
-            <option value="" ${this._config.led_font !== 'lightdot' ? 'selected' : ''}>Punktmatrix fein (5×7)</option>
-            <option value="lightdot" ${this._config.led_font === 'lightdot' ? 'selected' : ''}>Lightdot kräftig (13×9)</option>
-          </select>
         </div>
         <div class="grid-2">
           ${col("led_bar_color", "▬ Leisten oben/unten", "#3a3a3a")}
@@ -1983,23 +1973,15 @@ class LinzMonitorCombined extends HTMLElement {
   /* ===== LED-Wall als Punktmatrix: Haltestellenname, Spaltenköpfe, LED-Feld =====
      Liniennummer und Abfahrt fett (eigene Farbe, Standard Weiß), Ziel in dünner 5x7-Schrift – alles gleich hoch.
      Alle Größen beziehen sich auf die Kartenbreite (eigener Container), nicht auf das Dashboard. */
-  /* Maße der Punktmatrix je nach Schrift: klassisch 5x7 (8 Punkte hoch) oder Lightdot 13x9 (13 Punkte hoch) */
-  _lwGeo() {
-    if (this._config.led_font === "lightdot")
-      return { ld: true, rowH: 13, gap: 5, cols: 306, lineR: 30, sufGap: 2, destX: 46, unit: 10, warnW: 9, warnY: 5, tinyY: 8, starA: 22, starB: 9, aspect: 1 };
-    return { ld: false, rowH: LW_ROW_H, gap: LW_GAP, cols: LW_COLS, lineR: LW_LINE_R, destX: LW_DEST_X, sufGap: 1, unit: 6, warnW: LW_WARN_W, warnY: 0, tinyY: 2, starA: 13, starB: 5, aspect: LW_ASPECT };
-  }
-
   _renderLedMatrix(state, departures) {
     const c = this._config;
-    const G = this._lwG = this._lwGeo();
     const BAR = c.led_bar_color || "#3a3a3a";
     const BG = c.led_bg_color || "#000000";
     const TXT = c.led_text_color || "#e8e8e8";
-    const pct = (dots) => (dots / (G.cols + 2 * LW_PAD) * 100).toFixed(3) + "%";
+    const pct = (dots) => (dots / (LW_COLS + 2 * LW_PAD) * 100).toFixed(3) + "%";
 
-    if (!this.querySelector("ha-card") || this._currentLayout !== "ledm" || this._lwFontBuilt !== G.ld) {
-      this._currentLayout = "ledm"; this._lwFontBuilt = G.ld;
+    if (!this.querySelector("ha-card") || this._currentLayout !== "ledm") {
+      this._currentLayout = "ledm";
       this._lwDrawn = null;
       this.innerHTML = `
         <style>
@@ -2024,8 +2006,8 @@ class LinzMonitorCombined extends HTMLElement {
               <div class="lw-head"><div class="lw-title" id="lw-title"></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
               <div class="lw-labels">
                 <span style="left:0">Linie</span>
-                <span style="left:calc(0.7cqw + ${pct(LW_PAD + G.destX - 1.5)})">Ziel</span>
-                <span style="left:calc(0.7cqw + ${pct(LW_PAD + G.cols - (G.ld ? 58 : 38))})">Abfahrt</span>
+                <span style="left:calc(0.7cqw + ${pct(LW_PAD + LW_DEST_X - 1.5)})">Ziel</span>
+                <span style="left:calc(0.7cqw + ${pct(LW_PAD + LW_COLS - 38)})">Abfahrt</span>
               </div>
               <div class="lw-panel"><canvas id="lw-board"></canvas></div>
             </div>
@@ -2090,13 +2072,13 @@ class LinzMonitorCombined extends HTMLElement {
     const cells = [], put = (xx, yy) => cells.push([xx, PAD + yy]);
     const blinkOn = d.getSeconds() % 2 === 0;
     for (const [ch, k] of parts) {
-      if (k === "d") this._lwText(cells, x, PAD, ch, true, false, true);
+      if (k === "d") this._lwText(cells, x, PAD, ch, true);
       else if (k === "colon") { if (blinkOn) [1, 2, 4, 5].forEach(ry => [0, 1].forEach(rx => put(x + rx, ry))); }
       else if (k === "dot") [5, 6].forEach(ry => [0, 1].forEach(rx => put(x + rx, ry)));
       else if (k === "comma") { [5, 6].forEach(ry => [0, 1].forEach(rx => put(x + rx, ry))); put(x, 7); }
       else if (k === "minus") [0, 1, 2, 3].forEach(rx => put(x + rx, 3));
       else if (k === "deg") [[1,0],[2,0],[0,1],[3,1],[0,2],[3,2],[1,3],[2,3]].forEach(([rx, ry]) => put(x + rx, ry));
-      else if (k === "C") this._lwText(cells, x, PAD, "C", false, false, true);
+      else if (k === "C") this._lwText(cells, x, PAD, "C", false);
       x += W[k];
     }
     return cells;
@@ -2167,11 +2149,11 @@ class LinzMonitorCombined extends HTMLElement {
 
   /* Punktmatrix zeichnen. Das Raster der unbeleuchteten Punkte wird einmal vorgezeichnet und nur noch
      als Bild eingesetzt; das Leuchten entsteht ohne teuren Weichzeichner (halbtransparenter Hof). */
-  _lwPaint(cv, W, H, layers, aspect = LW_ASPECT) {
+  _lwPaint(cv, W, H, layers) {
     const dpr = window.devicePixelRatio || 1, cssW = cv.clientWidth || 300;
-    const cw = Math.max(W, Math.round(cssW * dpr)), ch = Math.round(cw * H * aspect / W);
+    const cw = Math.max(W, Math.round(cssW * dpr)), ch = Math.round(cw * H * LW_ASPECT / W);
     if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
-    const ctx = cv.getContext("2d"), dx = cw / W, dy = dx * aspect;
+    const ctx = cv.getContext("2d"), dx = cw / W, dy = dx * LW_ASPECT;
     const gridKey = cw + "x" + ch + "|" + W + "x" + H;
     if (!cv._lwGrid || cv._lwGridKey !== gridKey) {
       const g = document.createElement("canvas");
@@ -2200,22 +2182,6 @@ class LinzMonitorCombined extends HTMLElement {
     ctx.globalAlpha = 1;
   }
 
-  /* Abweichung bei Lightdot: kräftige Ziffern (6x7, Striche 2 Punkte) – kleiner als die Minuten (13 Punkte),
-     aber im selben kräftigen Stil. Vorzeichen + / - ebenfalls 2 Punkte dick. Liefert die Breite. */
-  _lwDelayLD(list, x, y, str) {
-    let cx = x;
-    const put = (px, py) => { if (list) list.push([px, py]); };
-    for (const ch of Array.from(str)) {
-      if (ch === "+") { for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) { put(cx + i, y + 2 + k); put(cx + 2 + k, y + i); } cx += 7; continue; }
-      if (ch === "-") { for (let i = 0; i < 5; i++) for (let k = 0; k < 2; k++) put(cx + i, y + 2 + k + 1); cx += 6; continue; }
-      const g = LW_BOLD[ch];
-      if (!g) continue;
-      if (list) g.forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === "#") put(cx + rx, y + ry); });
-      cx += 7;
-    }
-    return cx - x - 1;
-  }
-
   /* Abweichung in kleiner 3x5-Schrift: Zahl und Vorzeichen in der Farbe (Liste "list"),
      Klammern in der Farbe der Abfahrt ("bracketList"). Liefert die Breite. list = null: nur messen. */
   _lwTiny(list, x, y, str, bracketList) {
@@ -2232,19 +2198,8 @@ class LinzMonitorCombined extends HTMLElement {
 
   /* Text als Punkte eintragen (fett = Ziffern 6x7, sonst dünne 5x7-Schrift); liefert die Breite.
      mono = true: jedes Zeichen (auch Leerzeichen) 6 Punkte breit – für die Laufschrift. */
-  _lwText(cells, x, y, str, bold, mono = false, classic = false) {
+  _lwText(cells, x, y, str, bold, mono = false) {
     let cx = x;
-    if (!classic && this._lwG && this._lwG.ld) {
-      // Lightdot 13x9: proportionale Breiten; mono (Laufschrift) = feste Zellbreite 10
-      for (const ch of Array.from(str)) {
-        let g = LW_LD[ch] || LW_LD[ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
-        if (!g) { cx += mono ? 10 : 5; continue; }
-        const w = g[0];
-        for (let ry = 0; ry < 13; ry++) { const bits = g[ry + 1]; if (bits) for (let rx = 0; rx < w; rx++) if (bits & (1 << (w - 1 - rx))) cells.push([cx + rx, y + ry]); }
-        cx += mono ? 10 : w;
-      }
-      return cx - x;
-    }
     for (const ch of Array.from(str)) {
       if (bold && LW_BOLD[ch]) {
         LW_BOLD[ch].forEach((r, ry) => { for (let rx = 0; rx < r.length; rx++) if (r[rx] === "#") cells.push([cx + rx, y + ry]); });
@@ -2276,9 +2231,8 @@ class LinzMonitorCombined extends HTMLElement {
     const starLeft = Math.floor(now / 1000) % 2 === 0;   // Sterne wechseln jede Sekunde
     const measure = (str, bold) => this._lwText([], 0, 0, str, bold);
     if (!this._lwMeasure) this._lwMeasure = new Map();
-    const G = this._lwG || this._lwGeo();
     const width = (str, bold) => {                       // Breiten zwischenspeichern
-      const k = (G.ld ? "L" : "") + (bold ? "b" : "t") + str;
+      const k = (bold ? "b" : "t") + str;
       let w = this._lwMeasure.get(k);
       if (w === undefined) { w = measure(str, bold); this._lwMeasure.set(k, w); }
       return w;
@@ -2291,11 +2245,11 @@ class LinzMonitorCombined extends HTMLElement {
       else right = width(r.time.n, true) + (r.time.unit ? width(r.time.unit, false) + 2 : 0);
       // Abweichung vom Fahrplan vor der Abfahrt: "(+4)" rot, "(-2)" blau
       const dTxt = r.time.delay ? `${r.time.delay > 0 ? "+" : "-"}${Math.abs(r.time.delay)}` : "";   // ohne Klammern
-      if (dTxt) right += (G.ld ? this._lwDelayLD(null, 0, 0, dTxt) + 4 : this._lwTiny(null, 0, 0, dTxt) + 3);
+      if (dTxt) right += this._lwTiny(null, 0, 0, dTxt) + 3;
       // Warndreieck nur, solange der Hinweis bzw. "Fahrt fällt aus!" angezeigt wird – nicht beim Ziel.
       // Platz dafür wird in solchen Zeilen immer freigehalten, damit das Ziel nicht springt.
       const canWarn = r.cancelled || r.segments.some(sg => sg.ticker);
-      const fw = Math.max(4, Math.floor((G.cols - G.destX - (canWarn ? G.warnW : 0) - right - 2) / G.unit));
+      const fw = Math.max(4, Math.floor((LW_COLS - LW_DEST_X - (canWarn ? LW_WARN_W : 0) - right - 2) / 6));
       const field = this._steleField(r, fw, now);
       const anim = this._steleAnim && this._steleAnim.get(r.id);
       const warn = canWarn && !!anim && anim.seg > 0;          // Segment 0 = Ziel
@@ -2306,7 +2260,7 @@ class LinzMonitorCombined extends HTMLElement {
     if (this._lwDrawn === key) return;
     this._lwDrawn = key;
     // 2. Punkte berechnen
-    const W = G.cols + 2 * LW_PAD, H = this._lwCount * (G.rowH + G.gap) - G.gap + 2 * LW_PAD;
+    const W = LW_COLS + 2 * LW_PAD, H = this._lwCount * (LW_ROW_H + LW_GAP) - LW_GAP + 2 * LW_PAD;
     const cells = [], nums = [], reds = [];              // Ziel (LED-Farbe) / Linie + Abfahrt (eigene Farbe) / Ausfall (rot)
     const lates = [], earlies = [];                      // Verspätung (rot) / Verfrühung (blau)
     // Keine Abfahrten vom Sensor: Hinweis in den letzten beiden Zeilen (weiß / LED-Farbe), mittig
@@ -2315,50 +2269,46 @@ class LinzMonitorCombined extends HTMLElement {
       const lines = this._lwCount >= 2 ? msgs : msgs.slice(1);
       lines.forEach(([txt, list], k) => {
         const row = this._lwCount - lines.length + k;
-        this._lwText(list, LW_PAD + Math.max(0, Math.floor((G.cols - width(txt, false)) / 2)), LW_PAD + row * (G.rowH + G.gap), txt, false);
+        this._lwText(list, LW_PAD + Math.max(0, Math.floor((LW_COLS - width(txt, false)) / 2)), LW_PAD + row * (LW_ROW_H + LW_GAP), txt, false);
       });
     }
     plan.forEach(({ r, right, field, warn, dTxt }, i) => {
-      const oy = LW_PAD + i * (G.rowH + G.gap), ox = LW_PAD;
+      const oy = LW_PAD + i * (LW_ROW_H + LW_GAP), ox = LW_PAD;
       // Ausfall: ganze Zeile rot (nicht durchgestrichen)
       const numL = r.cancelled ? reds : nums, destL = r.cancelled ? reds : cells;
       // Linie: Ziffern fett rechtsbündig, Zusatz (a, s, *) dünn dahinter
       const m = /^(\d+|N\d+)(.*)$/.exec(r.line) || [null, r.line, ""];
-      this._lwText(numL, ox + G.lineR - width(m[1], true), oy, m[1], true);
-      if (m[2]) this._lwText(numL, ox + G.lineR + G.sufGap, oy, m[2], false);
+      this._lwText(numL, ox + LW_LINE_R - width(m[1], true), oy, m[1], true);
+      if (m[2]) this._lwText(numL, ox + LW_LINE_R + 1, oy, m[2], false);
       // Abfahrt rechts: "sofort" / zwei abwechselnd blinkende Sterne / fette Minuten + "min" / Uhrzeit
       if (r.time.stars) {
-        this._lwText(nums, ox + G.cols - (starLeft ? G.starA : G.starB), oy, "*", false);   // eng nebeneinander
+        this._lwText(nums, ox + LW_COLS - (starLeft ? 13 : 5), oy, "*", false);   // eng nebeneinander
       } else if (r.time.text !== undefined) {
-        this._lwText(numL, ox + G.cols - right, oy, r.time.text, false);
+        this._lwText(numL, ox + LW_COLS - right, oy, r.time.text, false);
       } else {
         const wu = r.time.unit ? width(r.time.unit, false) + 2 : 0;
-        let tx = ox + G.cols - right;
-        if (dTxt) tx += G.ld
-          ? this._lwDelayLD(r.time.delay > 0 ? lates : earlies, tx, oy + 6, dTxt) + 4             // Lightdot: kräftige Ziffern 7 Punkte hoch, unten bündig
-          : this._lwTiny(r.time.delay > 0 ? lates : earlies, tx, oy + G.tinyY, dTxt, numL) + 3;   // klein, unten bündig
+        let tx = ox + LW_COLS - right;
+        if (dTxt) tx += this._lwTiny(r.time.delay > 0 ? lates : earlies, tx, oy + 2, dTxt, numL) + 3;   // klein, unten bündig
         this._lwText(numL, tx, oy, r.time.n, true);
-        if (r.time.unit) this._lwText(numL, ox + G.cols - wu + 2, oy, r.time.unit, false);
+        if (r.time.unit) this._lwText(numL, ox + LW_COLS - wu + 2, oy, r.time.unit, false);
       }
       // Warndreieck (Ausfall: rot wie die Zeile, Hinweis: Farbe des Ziels)
-      let dx0 = ox + G.destX;
+      let dx0 = ox + LW_DEST_X;
       if (warn) {
-        LW_WARN.forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === "#") destL.push([dx0 + rx, oy + G.warnY + ry]); });
-        dx0 += G.warnW;
+        LW_WARN.forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === "#") destL.push([dx0 + rx, oy + ry]); });
+        dx0 += LW_WARN_W;
       }
       // Ziel; Laufschrift (Hinweise) kommt ganz rechts herein: führende Leerzeichen volle Zeichenbreite
       const txt = field.text.replace(/\s+$/, "");
-      const limit = ox + G.cols - right - 2, part = [];
       if (field.ticker) {
         const lead = txt.length - txt.trimStart().length;
-        this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, true);
+        this._lwText(destL, dx0 + lead * 6, oy, txt.trimStart(), false, true);
       } else {
-        this._lwText(part, dx0, oy, txt, false);
+        this._lwText(destL, dx0, oy, txt, false);
       }
-      for (const p of part) if (p[0] < limit) destL.push(p);
     });
     // 3. Zeichnen
-    this._lwPaint(cv, W, H, [[cells, LED], [nums, NUM], [reds, RED], [lates, "#ff5252"], [earlies, "#4da3ff"]], G.aspect);
+    this._lwPaint(cv, W, H, [[cells, LED], [nums, NUM], [reds, RED], [lates, "#ff5252"], [earlies, "#4da3ff"]]);
   }
 
   /* Eine LED-Zeile zeichnen: 24 Felder mit je 8 x 16 LED-Plättchen, 8x16-LED-Schrift */
