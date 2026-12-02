@@ -297,6 +297,9 @@ const LW_TINY = {
 };
 // Eigene LED-Schrift "Linz Dot 13" (für dieses Projekt gezeichnet) – 13 Punkte hoch, Striche 2 Punkte dick.
 // Je Zeichen [Breite inkl. Abstand, 13 Zeilen als Bits, links = höchstes Bit]; ⚠ = Warndreieck mit Rufzeichen
+/* Abweichung (+/- Minuten) für Linz Dot: 7x10, Einträge [Breite inkl. Abstand, 10 Zeilen als Bitmasken] */
+const LW_DLY = {"0":[8,124,254,198,198,198,198,198,198,254,124],"1":[8,24,56,120,24,24,24,24,24,24,24],"2":[8,124,254,198,6,14,60,112,224,254,254],"3":[8,124,254,198,6,60,60,6,198,254,124],"4":[8,12,28,60,108,204,254,254,12,12,12],"5":[8,254,254,192,252,254,6,6,198,254,124],"6":[8,124,254,198,192,252,254,198,198,254,124],"7":[8,254,254,6,14,28,56,48,48,48,48],"8":[8,124,254,198,198,124,254,198,198,254,124],"9":[8,124,254,198,198,254,126,6,198,254,124],"+":[7,0,0,24,24,126,126,24,24,0,0],"-":[7,0,0,0,0,126,126,0,0,0,0]};
+
 const LW_LD = {"A":[9,48,120,252,462,390,390,510,510,390,390,390,390,390],"B":[9,504,508,398,390,398,508,508,398,390,390,398,508,504],"C":[9,124,254,454,384,384,384,384,384,384,384,454,254,124],"D":[9,496,504,412,398,390,390,390,390,390,398,412,504,496],"E":[9,510,510,384,384,384,508,508,384,384,384,384,510,510],"F":[9,510,510,384,384,384,508,508,384,384,384,384,384,384],"G":[9,124,254,454,384,384,384,446,446,390,390,454,254,126],"H":[9,390,390,390,390,390,510,510,390,390,390,390,390,390],"I":[7,126,126,24,24,24,24,24,24,24,24,24,126,126],"J":[9,126,126,6,6,6,6,6,6,6,390,462,252,120],"K":[9,390,398,412,440,496,480,496,440,408,412,398,390,390],"L":[9,384,384,384,384,384,384,384,384,384,384,384,510,510],"M":[11,1542,1806,1950,2046,1782,1638,1542,1542,1542,1542,1542,1542,1542],"N":[9,390,454,454,486,486,502,446,414,414,398,398,390,390],"O":[9,120,252,462,390,390,390,390,390,390,390,462,252,120],"P":[9,504,508,398,390,390,398,508,504,384,384,384,384,384],"Q":[9,120,252,462,390,390,390,390,390,438,446,478,254,126],"R":[9,504,508,398,390,390,398,508,504,412,398,390,390,390],"S":[9,124,254,454,384,448,248,124,14,6,6,398,508,248],"T":[9,510,510,48,48,48,48,48,48,48,48,48,48,48],"U":[9,390,390,390,390,390,390,390,390,390,390,462,252,120],"V":[9,390,390,390,390,390,390,390,462,204,252,120,120,48],"W":[11,1542,1542,1542,1542,1542,1542,1542,1638,1782,2046,1950,1806,1542],"X":[9,390,390,462,204,252,120,48,120,252,204,462,390,390],"Y":[9,390,390,390,462,252,120,48,48,48,48,48,48,48],"Z":[9,510,510,14,12,28,56,48,112,224,192,448,510,510],"0":[9,120,252,462,390,390,390,390,390,390,390,462,252,120],"1":[7,24,56,120,120,24,24,24,24,24,24,24,126,126],"2":[9,120,252,462,390,6,14,28,56,112,224,448,510,510],"3":[9,252,510,390,6,6,126,124,14,6,6,390,510,252],"4":[9,12,28,28,60,124,236,204,460,510,510,12,12,12],"5":[9,510,510,384,384,384,504,508,14,6,6,398,508,248],"6":[9,124,252,448,384,384,504,508,398,390,390,462,252,120],"7":[9,510,510,6,14,28,24,56,112,96,96,96,96,96],"8":[9,120,252,462,390,462,252,252,462,390,390,462,252,120],"9":[9,120,252,462,390,390,454,254,126,6,6,14,252,248],"a":[9,0,0,0,0,252,254,6,126,510,454,398,510,254],"b":[9,384,384,384,384,504,508,398,390,390,390,398,508,504],"c":[9,0,0,0,0,126,254,448,384,384,384,448,254,126],"d":[9,6,6,6,6,126,254,454,390,390,390,454,254,126],"e":[9,0,0,0,0,120,252,462,390,510,510,448,252,124],"f":[8,30,62,112,96,252,252,96,96,96,96,96,96,96],"g":[9,0,0,0,0,126,510,454,390,510,254,6,510,508],"h":[9,384,384,384,384,504,508,462,390,390,390,390,390,390],"i":[4,6,6,0,0,14,14,6,6,6,6,6,6,6],"j":[7,6,6,0,0,14,14,6,6,6,6,6,126,124],"k":[9,384,384,384,384,390,398,444,504,480,496,440,414,398],"l":[7,112,112,48,48,48,48,48,48,48,48,48,62,30],"m":[11,0,0,0,0,2044,2046,1638,1638,1638,1638,1638,1638,1638],"n":[9,0,0,0,0,504,508,462,390,390,390,390,390,390],"o":[9,0,0,0,0,120,252,462,390,390,390,462,252,120],"p":[9,0,0,0,0,504,510,398,390,510,508,384,384,384],"q":[9,0,0,0,0,126,510,454,390,510,254,6,6,6],"r":[9,0,0,0,0,446,510,480,448,384,384,384,384,384],"s":[9,0,0,0,0,254,510,384,508,254,6,6,510,508],"t":[8,0,96,96,96,254,254,96,96,96,96,112,62,30],"u":[9,0,0,0,0,390,390,390,390,390,390,462,254,126],"v":[9,0,0,0,0,390,390,390,390,462,236,124,120,48],"w":[11,0,0,0,0,1542,1542,1542,1542,1638,2038,2046,1822,1542],"x":[9,0,0,0,0,390,390,462,252,120,252,462,390,390],"y":[9,0,0,0,0,390,390,390,390,510,254,6,510,508],"z":[9,0,0,0,0,510,510,14,28,120,240,448,510,510],"ß":[9,120,252,462,390,398,444,444,398,390,390,398,508,504],".":[3,0,0,0,0,0,0,0,0,0,0,0,6,6],":":[3,0,0,0,6,6,0,0,0,0,0,6,6,0],"!":[3,6,6,6,6,6,6,6,6,6,6,0,6,6],"-":[7,0,0,0,0,0,126,126,0,0,0,0,0,0],"+":[9,0,0,0,48,48,48,510,510,48,48,48,0,0],"*":[9,0,0,48,438,510,252,120,252,510,438,48,0,0],"/":[9,6,14,12,28,24,56,48,112,96,224,192,448,384],"(":[6,14,30,56,48,48,48,48,48,48,48,56,30,14],")":[6,56,60,14,6,6,6,6,6,6,6,14,60,56],"&":[10,224,496,432,432,496,480,480,1014,830,828,796,1022,502],"?":[9,120,252,462,390,14,28,56,48,48,48,0,48,48],"'":[3,6,6,6,6,0,0,0,0,0,0,0,0,0],"\"":[6,54,54,54,54,0,0,0,0,0,0,0,0,0],"=":[9,0,0,0,0,510,510,0,0,510,510,0,0,0],"<":[8,0,0,6,14,60,120,224,224,120,60,14,6,0],">":[8,0,0,192,224,120,60,14,14,60,120,224,192,0],"%":[10,902,910,908,28,56,48,112,96,224,448,398,910,782],"_":[9,0,0,0,0,0,0,0,0,0,0,0,510,510],";":[3,0,0,0,6,6,0,0,0,0,0,6,6,6],"#":[10,0,216,216,216,1022,1022,216,216,1022,1022,216,216,216],",":[3,0,0,0,0,0,0,0,0,0,6,6,2,4],"ä":[9,0,204,204,0,252,254,6,126,510,454,398,510,254],"ö":[9,0,204,204,0,120,252,462,390,390,390,462,252,120],"ü":[9,0,204,204,0,390,390,390,390,390,390,462,254,126],"Ä":[9,204,204,0,48,252,510,390,510,510,390,390,390,390],"Ö":[9,204,204,0,248,510,398,390,390,390,390,454,510,124],"Ü":[9,204,204,0,390,390,390,390,390,390,390,398,510,248],"°":[6,28,34,34,34,28,0,0,0,0,0,0,0,0],"⚠":[15,384,960,576,1632,1440,3504,2448,6552,4104,12684,8580,32766,32766]," ":[4,0,0,0,0,0,0,0,0,0,0,0,0,0]};
 
 // Kurznamen nur für die Haltestellen-Anzeige (DFI) – die anderen Designs schreiben aus
@@ -685,7 +688,7 @@ class LinzMonitorCombined extends HTMLElement {
     // Takt der LED-Wall und des LED-Fensters hier wieder starten (sonst bleibt das Fenster leer).
     if (this._currentLayout === "ledm" && this._lwRows) {
       this._lwDrawn = null; this._lwClockDrawn = null;
-      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
+      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
       if (this._lwRO && this.querySelector("#lw-board")) this._lwRO.observe(this.querySelector("#lw-board"));
       this._lwClockLoop();
       this._lwTick();
@@ -1887,7 +1890,7 @@ class LinzMonitorCombined extends HTMLElement {
       }
     }
     const seg = segs[st.seg] || { text: "", ticker: false };
-    if (seg.ticker && px) return { text: seg.text, ticker: true, px: Math.max(0, Math.floor((now - st.start) * px.speed / 1000)) };
+    if (seg.ticker && px) return { text: seg.text, ticker: true, px: Math.max(0, Math.floor((now - st.start) * px.speed / 1000 + 0.25)) };
     if (seg.ticker) {
       const band = " ".repeat(width) + seg.text + " ".repeat(width);
       return { text: band.slice(st.off, st.off + width), ticker: true };
@@ -2017,6 +2020,8 @@ class LinzMonitorCombined extends HTMLElement {
           .lw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw; margin-bottom: 1.6cqw; }
           .lw-title { font-size: 6.4cqw; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           .lw-head { align-items: center; }
+          .lw-name { display: flex; align-items: center; gap: 1.6cqw; min-width: 0; flex: 1 1 auto; }
+          .lw-logo { flex: 0 0 auto; height: 6.8cqw; width: 6.8cqw; object-fit: contain; }
           .lw-clockbox { flex: 0 0 auto; width: 22.5cqw; background: #161616; border: 0.6cqw solid #2a2a2a; }
           .lw-clockbox canvas { display: block; width: 100%; }
           .lw-labels { position: relative; height: 4.6cqw; font-size: 3cqw; margin-bottom: 1cqw; }
@@ -2028,7 +2033,7 @@ class LinzMonitorCombined extends HTMLElement {
           <div class="lw-wrap">
             <div class="lw-bar"></div>
             <div class="lw-inner">
-              <div class="lw-head"><div class="lw-title" id="lw-title"></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
+              <div class="lw-head"><div class="lw-name"><img class="lw-logo" alt="" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png"><div class="lw-title" id="lw-title"></div></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
               <div class="lw-labels">
                 <span style="left:0">Linie</span>
                 <span style="left:calc(0.7cqw + ${pct(LW_PAD + G.destX - 1.5)})">Ziel</span>
@@ -2070,7 +2075,7 @@ class LinzMonitorCombined extends HTMLElement {
     });
     this._lwRows = rows; this._lwCount = count;
     this._steleAnim = this._steleAnim || new Map();
-    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
+    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
     if (!this._lwClockTimer) this._lwClockLoop();
     this._lwTick();                                       // zeichnet nur, wenn sich etwas geändert hat
   }
@@ -2224,18 +2229,16 @@ class LinzMonitorCombined extends HTMLElement {
     ctx.globalAlpha = 1;
   }
 
-  /* Abweichung bei "Linz Dot": kräftige Ziffern (6x7, Striche 2 Punkte) – kleiner als die Minuten (13 Punkte),
-     aber im selben kräftigen Stil. Vorzeichen + / - ebenfalls 2 Punkte dick. Liefert die Breite. */
+  /* Abweichung bei "Linz Dot": kräftige Ziffern 7x10 (Striche 2 Punkte) – etwas kleiner als die Minuten (13 Punkte),
+     im selben kräftigen Stil, unten bündig. Liefert die Breite. */
   _lwDelayLD(list, x, y, str) {
     let cx = x;
-    const put = (px, py) => { if (list) list.push([px, py]); };
     for (const ch of Array.from(str)) {
-      if (ch === "+") { for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) { put(cx + i, y + 2 + k); put(cx + 2 + k, y + i); } cx += 7; continue; }
-      if (ch === "-") { for (let i = 0; i < 5; i++) for (let k = 0; k < 2; k++) put(cx + i, y + 2 + k + 1); cx += 6; continue; }
-      const g = LW_BOLD[ch];
+      const g = LW_DLY[ch];
       if (!g) continue;
-      if (list) g.forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === "#") put(cx + rx, y + ry); });
-      cx += 7;
+      const w = g[0];
+      if (list) for (let ry = 0; ry < 10; ry++) { const bits = g[ry + 1]; if (bits) for (let rx = 0; rx < w; rx++) if (bits & (1 << (w - 1 - rx))) list.push([cx + rx, y + ry]); }
+      cx += w;
     }
     return cx - x - 1;
   }
@@ -2293,10 +2296,6 @@ class LinzMonitorCombined extends HTMLElement {
     if (document.hidden) return;
     const cv = this.querySelector("#lw-board");
     if (!cv) return;
-    // Ohne Laufschrift reicht der langsame Takt (Sterne, Zielwechsel) – spart Rechenzeit
-    const tNow = Date.now();
-    if (!this._lwHasTicker && this._lwDrawn && tNow - (this._lwLastTick || 0) < 115) return;
-    this._lwLastTick = tNow;
     const LED = this._config.led_color || "#FF9900";
     const NUM = this._config.led_num_color || "#ffffff";
     const RED = this._config.led_cancel_color || "#ff3b30";
@@ -2333,10 +2332,12 @@ class LinzMonitorCombined extends HTMLElement {
       return { r, right, field, fieldPx, warn, dTxt, star: r.time.stars ? starLeft : null };
     });
     const key = LED + NUM + RED + "|" + (cv.clientWidth || 0) + "|" + this._lwCount + "|" +
-      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text, p.field.px].join("¦")).join("\n");
+      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text].join("¦")).join("\n");
     this._lwHasTicker = hasTicker;
-    if (this._lwDrawn === key) return;
+    if (hasTicker && !this._lwRaf) this._lwRaf = requestAnimationFrame((ts) => this._lwFrame(ts));
+    if (this._lwDrawn === key) { this._lwCompose(cv, plan); return; }
     this._lwDrawn = key;
+    const tickers = [];
     // 2. Punkte berechnen
     const W = G.cols + 2 * LW_PAD, H = this._lwCount * (G.rowH + G.gap) - G.gap + 2 * LW_PAD;
     const cells = [], nums = [], reds = [];              // Ziel (LED-Farbe) / Linie + Abfahrt (eigene Farbe) / Ausfall (rot)
@@ -2367,7 +2368,7 @@ class LinzMonitorCombined extends HTMLElement {
         const wu = r.time.unit ? width(r.time.unit, false) + 2 : 0;
         let tx = ox + G.cols - right;
         if (dTxt) tx += G.ld
-          ? this._lwDelayLD(r.time.delay > 0 ? lates : earlies, tx, oy + 6, dTxt) + 4             // Linz Dot: kräftige Ziffern 7 Punkte hoch, unten bündig
+          ? this._lwDelayLD(r.time.delay > 0 ? lates : earlies, tx, oy + 3, dTxt) + 4             // Linz Dot: kräftige Ziffern 10 Punkte hoch, unten bündig
           : this._lwTiny(r.time.delay > 0 ? lates : earlies, tx, oy + G.tinyY, dTxt, numL) + 3;   // klein, unten bündig
         this._lwText(numL, tx, oy, r.time.n, true);
         if (r.time.unit) this._lwText(numL, ox + G.cols - wu + 2, oy, r.time.unit, false);
@@ -2384,10 +2385,10 @@ class LinzMonitorCombined extends HTMLElement {
       const limit = ox + G.cols - right - 2, part = [];
       let left = -1e9, lim = limit;
       if (field.ticker && field.px !== undefined) {
-        lim = dx0 + plan[i].fieldPx;
-        // Laufschrift kommt am rechten Rand herein und gleitet Punkt für Punkt nach links hinaus
-        this._lwText(part, dx0 + plan[i].fieldPx - field.px, oy, txt.trimStart(), false);
-        left = dx0;
+        // Laufschrift: wird einmal als eigener Streifen gezeichnet und pro Bild nur verschoben (siehe unten)
+        const sc = [];
+        const tw = this._lwText(sc, 1, 1, txt.trimStart(), false);
+        tickers.push({ cells: sc, tw, color: r.cancelled ? RED : LED, left: dx0 + (warn ? 2 : 0), lim: dx0 + plan[i].fieldPx, oy, i });   // kleiner Abstand zum Warndreieck
       } else if (field.ticker) {
         const lead = txt.length - txt.trimStart().length;
         this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, !G.ld);
@@ -2396,8 +2397,92 @@ class LinzMonitorCombined extends HTMLElement {
       }
       for (const p of part) if (p[0] < lim && p[0] >= left) destL.push(p);
     });
-    // 3. Zeichnen
+    // 3. Zeichnen: feste Tafel einmal, als Bild merken; Laufschriften als Streifen vorbereiten
     this._lwPaint(cv, W, H, [[cells, LED], [nums, NUM], [reds, RED], [lates, "#ff5252"], [earlies, "#4da3ff"]], G.aspect, !!G.round);
+    this._lwTickers = null; this._lwComposed = null;
+    if (tickers.length) {
+      const base = this._lwBase || (this._lwBase = document.createElement("canvas"));
+      if (base.width !== cv.width || base.height !== cv.height) { base.width = cv.width; base.height = cv.height; }
+      const bc = base.getContext("2d"); bc.clearRect(0, 0, base.width, base.height); bc.drawImage(cv, 0, 0);
+      const dx = cv.width / W, dy = dx * G.aspect, CH = Math.max(64, Math.floor(4000 / dx));   // Streifen in Stücken (Canvas-Grenze)
+      tickers.forEach(t => {
+        t.chunks = [];
+        for (let st = 0; st < t.tw + 2; st += CH) {
+          const part = t.cells.filter(([x]) => x >= st - 1 && x < st + CH + 1).map(([x, y]) => [x - st + 1, y]);
+          const c = document.createElement("canvas");
+          c.width = Math.ceil((CH + 2) * dx); c.height = Math.ceil((G.rowH + 2) * dy);
+          this._lwDots(c.getContext("2d"), part, t.color, dx, dy, !!G.round);
+          t.chunks.push({ c, st });
+        }
+      });
+      this._lwTickers = { list: tickers, dx, dy };
+      this._lwCompose(cv, plan);
+    }
+  }
+
+  /* Bildtakt der Laufschrift: an die Bildwiederholung des Geräts gekoppelt (gleichmäßige Schritte) */
+  _lwFrame(ts) {
+    this._lwRaf = null;
+    if (ts !== undefined) {                             // Bildrate schätzen (gleitender Mittelwert)
+      const dt = this._lwLastTs ? ts - this._lwLastTs : 0;
+      this._lwLastTs = ts;
+      if (dt > 4 && dt < 100) this._lwFrameMs = this._lwFrameMs ? this._lwFrameMs * 0.95 + dt * 0.05 : dt;
+      this._lwFrameNo = (this._lwFrameNo || 0) + 1;
+    }
+    if (!this.isConnected || this._currentLayout !== "ledm" || !this._lwHasTicker || document.hidden) return;
+    this._lwTick();
+    if (!this._lwRaf) this._lwRaf = requestAnimationFrame((ts) => this._lwFrame(ts));
+  }
+
+  /* Laufschriften auf die gemerkte Tafel setzen – pro Bild nur ein paar drawImage, kein Neuzeichnen der Punkte */
+  _lwCompose(cv, plan) {
+    const T = this._lwTickers;
+    if (!T || !this._lwBase) return;
+    // Gleichmäßige Schritte: höchstens 1 Punkt alle N Bilder (N aus Bildrate und Tempo), Uhrzeit nur als Richtwert
+    const stepMs = 1000 / (this._lwG && this._lwG.ld ? 30 : 20);
+    const nStep = Math.max(1, Math.round(stepMs / (this._lwFrameMs || 16.7)));
+    const fno = this._lwFrameNo || 0;
+    if (!this._lwShown) this._lwShown = new Map();
+    for (const t of T.list) {
+      const p = plan[t.i];
+      if (!p || p.field.px === undefined) continue;
+      const k = t.i + "|" + p.field.text, target = p.field.px;
+      let st = this._lwShown.get(t.i);
+      if (!st || st.k !== k || Math.abs(target - st.px) > 3) { st = { k, px: target, f: fno }; this._lwShown.set(t.i, st); }
+      else if (st.px < target && fno - st.f >= nStep) { st.px++; st.f = fno; }
+      t.px = st.px;
+    }
+    const sig = T.list.map(t => t.px).join(",");
+    if (this._lwComposed === sig) return;
+    this._lwComposed = sig;
+    const ctx = cv.getContext("2d"), { dx, dy } = T, G = this._lwG;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(this._lwBase, 0, 0);
+    for (const t of T.list) {
+      if (t.px === undefined) continue;
+      const x0 = t.lim - t.px;                          // Textanfang in Punkten
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(t.left * dx, (t.oy - 0.5) * dy, (t.lim - t.left) * dx, (G.rowH + 1) * dy);
+      ctx.clip();
+      for (const ch of t.chunks) {
+        const a = x0 + ch.st - 1;                       // linker Rand des Stücks (Punkte, inkl. 1 Punkt Rand)
+        if (a > t.lim || a + ch.c.width / dx < t.left) continue;
+        ctx.drawImage(ch.c, Math.round(a * dx), Math.round((t.oy - 1) * dy));
+      }
+      ctx.restore();
+    }
+  }
+
+  /* Leuchtende Punkte (mit Hof) auf einen Kontext zeichnen */
+  _lwDots(ctx, list, color, dx, dy, round) {
+    if (!list.length) return;
+    const dot = round
+      ? (x, y, f) => { const r = Math.min(dx, dy) * f / 2; ctx.moveTo(x * dx + dx / 2 + r, y * dy + dy / 2); ctx.arc(x * dx + dx / 2, y * dy + dy / 2, r, 0, Math.PI * 2); }
+      : (x, y, f) => ctx.rect(x * dx + dx * (1 - f) / 2, y * dy + dy * (1 - f) / 2, dx * f, dy * f);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.22; ctx.beginPath(); for (const [x, y] of list) dot(x, y, 1.5); ctx.fill();
+    ctx.globalAlpha = 1;    ctx.beginPath(); for (const [x, y] of list) dot(x, y, round ? 0.92 : 0.8); ctx.fill();
   }
 
   /* Eine LED-Zeile zeichnen: 24 Felder mit je 8 x 16 LED-Plättchen, 8x16-LED-Schrift */
