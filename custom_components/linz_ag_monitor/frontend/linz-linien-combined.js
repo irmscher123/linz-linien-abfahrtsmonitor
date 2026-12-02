@@ -685,7 +685,7 @@ class LinzMonitorCombined extends HTMLElement {
     // Takt der LED-Wall und des LED-Fensters hier wieder starten (sonst bleibt das Fenster leer).
     if (this._currentLayout === "ledm" && this._lwRows) {
       this._lwDrawn = null; this._lwClockDrawn = null;
-      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
+      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
       if (this._lwRO && this.querySelector("#lw-board")) this._lwRO.observe(this.querySelector("#lw-board"));
       this._lwClockLoop();
       this._lwTick();
@@ -1887,7 +1887,7 @@ class LinzMonitorCombined extends HTMLElement {
       }
     }
     const seg = segs[st.seg] || { text: "", ticker: false };
-    if (seg.ticker && px) return { text: seg.text, ticker: true, px: Math.max(0, Math.floor((now - st.start) * px.speed / 1000)) };
+    if (seg.ticker && px) return { text: seg.text, ticker: true, px: Math.max(0, Math.floor((now - st.start) * px.speed / 1000 + 0.25)) };
     if (seg.ticker) {
       const band = " ".repeat(width) + seg.text + " ".repeat(width);
       return { text: band.slice(st.off, st.off + width), ticker: true };
@@ -2070,7 +2070,7 @@ class LinzMonitorCombined extends HTMLElement {
     });
     this._lwRows = rows; this._lwCount = count;
     this._steleAnim = this._steleAnim || new Map();
-    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
+    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
     if (!this._lwClockTimer) this._lwClockLoop();
     this._lwTick();                                       // zeichnet nur, wenn sich etwas geändert hat
   }
@@ -2293,10 +2293,6 @@ class LinzMonitorCombined extends HTMLElement {
     if (document.hidden) return;
     const cv = this.querySelector("#lw-board");
     if (!cv) return;
-    // Ohne Laufschrift reicht der langsame Takt (Sterne, Zielwechsel) – spart Rechenzeit
-    const tNow = Date.now();
-    if (!this._lwHasTicker && this._lwDrawn && tNow - (this._lwLastTick || 0) < 115) return;
-    this._lwLastTick = tNow;
     const LED = this._config.led_color || "#FF9900";
     const NUM = this._config.led_num_color || "#ffffff";
     const RED = this._config.led_cancel_color || "#ff3b30";
@@ -2333,10 +2329,12 @@ class LinzMonitorCombined extends HTMLElement {
       return { r, right, field, fieldPx, warn, dTxt, star: r.time.stars ? starLeft : null };
     });
     const key = LED + NUM + RED + "|" + (cv.clientWidth || 0) + "|" + this._lwCount + "|" +
-      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text, p.field.px].join("¦")).join("\n");
+      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text].join("¦")).join("\n");
     this._lwHasTicker = hasTicker;
-    if (this._lwDrawn === key) return;
+    if (hasTicker && !this._lwRaf) this._lwRaf = requestAnimationFrame((ts) => this._lwFrame(ts));
+    if (this._lwDrawn === key) { this._lwCompose(cv, plan); return; }
     this._lwDrawn = key;
+    const tickers = [];
     // 2. Punkte berechnen
     const W = G.cols + 2 * LW_PAD, H = this._lwCount * (G.rowH + G.gap) - G.gap + 2 * LW_PAD;
     const cells = [], nums = [], reds = [];              // Ziel (LED-Farbe) / Linie + Abfahrt (eigene Farbe) / Ausfall (rot)
@@ -2384,10 +2382,10 @@ class LinzMonitorCombined extends HTMLElement {
       const limit = ox + G.cols - right - 2, part = [];
       let left = -1e9, lim = limit;
       if (field.ticker && field.px !== undefined) {
-        lim = dx0 + plan[i].fieldPx;
-        // Laufschrift kommt am rechten Rand herein und gleitet Punkt für Punkt nach links hinaus
-        this._lwText(part, dx0 + plan[i].fieldPx - field.px, oy, txt.trimStart(), false);
-        left = dx0;
+        // Laufschrift: wird einmal als eigener Streifen gezeichnet und pro Bild nur verschoben (siehe unten)
+        const sc = [];
+        const tw = this._lwText(sc, 1, 1, txt.trimStart(), false);
+        tickers.push({ cells: sc, tw, color: r.cancelled ? RED : LED, left: dx0 + (warn ? 2 : 0), lim: dx0 + plan[i].fieldPx, oy, i });   // kleiner Abstand zum Warndreieck
       } else if (field.ticker) {
         const lead = txt.length - txt.trimStart().length;
         this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, !G.ld);
@@ -2396,8 +2394,92 @@ class LinzMonitorCombined extends HTMLElement {
       }
       for (const p of part) if (p[0] < lim && p[0] >= left) destL.push(p);
     });
-    // 3. Zeichnen
+    // 3. Zeichnen: feste Tafel einmal, als Bild merken; Laufschriften als Streifen vorbereiten
     this._lwPaint(cv, W, H, [[cells, LED], [nums, NUM], [reds, RED], [lates, "#ff5252"], [earlies, "#4da3ff"]], G.aspect, !!G.round);
+    this._lwTickers = null; this._lwComposed = null;
+    if (tickers.length) {
+      const base = this._lwBase || (this._lwBase = document.createElement("canvas"));
+      if (base.width !== cv.width || base.height !== cv.height) { base.width = cv.width; base.height = cv.height; }
+      const bc = base.getContext("2d"); bc.clearRect(0, 0, base.width, base.height); bc.drawImage(cv, 0, 0);
+      const dx = cv.width / W, dy = dx * G.aspect, CH = Math.max(64, Math.floor(4000 / dx));   // Streifen in Stücken (Canvas-Grenze)
+      tickers.forEach(t => {
+        t.chunks = [];
+        for (let st = 0; st < t.tw + 2; st += CH) {
+          const part = t.cells.filter(([x]) => x >= st - 1 && x < st + CH + 1).map(([x, y]) => [x - st + 1, y]);
+          const c = document.createElement("canvas");
+          c.width = Math.ceil((CH + 2) * dx); c.height = Math.ceil((G.rowH + 2) * dy);
+          this._lwDots(c.getContext("2d"), part, t.color, dx, dy, !!G.round);
+          t.chunks.push({ c, st });
+        }
+      });
+      this._lwTickers = { list: tickers, dx, dy };
+      this._lwCompose(cv, plan);
+    }
+  }
+
+  /* Bildtakt der Laufschrift: an die Bildwiederholung des Geräts gekoppelt (gleichmäßige Schritte) */
+  _lwFrame(ts) {
+    this._lwRaf = null;
+    if (ts !== undefined) {                             // Bildrate schätzen (gleitender Mittelwert)
+      const dt = this._lwLastTs ? ts - this._lwLastTs : 0;
+      this._lwLastTs = ts;
+      if (dt > 4 && dt < 100) this._lwFrameMs = this._lwFrameMs ? this._lwFrameMs * 0.95 + dt * 0.05 : dt;
+      this._lwFrameNo = (this._lwFrameNo || 0) + 1;
+    }
+    if (!this.isConnected || this._currentLayout !== "ledm" || !this._lwHasTicker || document.hidden) return;
+    this._lwTick();
+    if (!this._lwRaf) this._lwRaf = requestAnimationFrame((ts) => this._lwFrame(ts));
+  }
+
+  /* Laufschriften auf die gemerkte Tafel setzen – pro Bild nur ein paar drawImage, kein Neuzeichnen der Punkte */
+  _lwCompose(cv, plan) {
+    const T = this._lwTickers;
+    if (!T || !this._lwBase) return;
+    // Gleichmäßige Schritte: höchstens 1 Punkt alle N Bilder (N aus Bildrate und Tempo), Uhrzeit nur als Richtwert
+    const stepMs = 1000 / (this._lwG && this._lwG.ld ? 30 : 20);
+    const nStep = Math.max(1, Math.round(stepMs / (this._lwFrameMs || 16.7)));
+    const fno = this._lwFrameNo || 0;
+    if (!this._lwShown) this._lwShown = new Map();
+    for (const t of T.list) {
+      const p = plan[t.i];
+      if (!p || p.field.px === undefined) continue;
+      const k = t.i + "|" + p.field.text, target = p.field.px;
+      let st = this._lwShown.get(t.i);
+      if (!st || st.k !== k || Math.abs(target - st.px) > 3) { st = { k, px: target, f: fno }; this._lwShown.set(t.i, st); }
+      else if (st.px < target && fno - st.f >= nStep) { st.px++; st.f = fno; }
+      t.px = st.px;
+    }
+    const sig = T.list.map(t => t.px).join(",");
+    if (this._lwComposed === sig) return;
+    this._lwComposed = sig;
+    const ctx = cv.getContext("2d"), { dx, dy } = T, G = this._lwG;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(this._lwBase, 0, 0);
+    for (const t of T.list) {
+      if (t.px === undefined) continue;
+      const x0 = t.lim - t.px;                          // Textanfang in Punkten
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(t.left * dx, (t.oy - 0.5) * dy, (t.lim - t.left) * dx, (G.rowH + 1) * dy);
+      ctx.clip();
+      for (const ch of t.chunks) {
+        const a = x0 + ch.st - 1;                       // linker Rand des Stücks (Punkte, inkl. 1 Punkt Rand)
+        if (a > t.lim || a + ch.c.width / dx < t.left) continue;
+        ctx.drawImage(ch.c, Math.round(a * dx), Math.round((t.oy - 1) * dy));
+      }
+      ctx.restore();
+    }
+  }
+
+  /* Leuchtende Punkte (mit Hof) auf einen Kontext zeichnen */
+  _lwDots(ctx, list, color, dx, dy, round) {
+    if (!list.length) return;
+    const dot = round
+      ? (x, y, f) => { const r = Math.min(dx, dy) * f / 2; ctx.moveTo(x * dx + dx / 2 + r, y * dy + dy / 2); ctx.arc(x * dx + dx / 2, y * dy + dy / 2, r, 0, Math.PI * 2); }
+      : (x, y, f) => ctx.rect(x * dx + dx * (1 - f) / 2, y * dy + dy * (1 - f) / 2, dx * f, dy * f);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.22; ctx.beginPath(); for (const [x, y] of list) dot(x, y, 1.5); ctx.fill();
+    ctx.globalAlpha = 1;    ctx.beginPath(); for (const [x, y] of list) dot(x, y, round ? 0.92 : 0.8); ctx.fill();
   }
 
   /* Eine LED-Zeile zeichnen: 24 Felder mit je 8 x 16 LED-Plättchen, 8x16-LED-Schrift */
