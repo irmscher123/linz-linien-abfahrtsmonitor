@@ -2084,6 +2084,19 @@ class LinzMonitorCombined extends HTMLElement {
       const [ip, fp] = txt.split(".");
       digits(ip); parts.push([",", "comma"]); digits(fp); parts.push(["°", "deg"]); parts.push(["C", "C"]);
     }
+    if (this._lwG && this._lwG.ld) {
+      // Linz Dot: gleiche Schrift wie die Tafel, Ziffern mit fester Breite (kein Springen der Uhr)
+      const LW = { d: 9, colon: 3, dot: 3, comma: 3, minus: 7, deg: 5, C: 9 };
+      const sum = parts.reduce((s2, [, k]) => s2 + LW[k], 0) - 1;
+      let lx = CW - PAD - sum;
+      const lcells = [], blink = d.getSeconds() % 2 === 0;
+      for (const [ch, k] of parts) {
+        if (k === "d") { const g = LW_LD[ch]; this._lwText(lcells, lx + (g ? Math.floor((9 - g[0]) / 2) : 0), PAD, ch, true); }
+        else if (k !== "colon" || blink) this._lwText(lcells, lx, PAD, ch, true);
+        lx += LW[k];
+      }
+      return lcells;
+    }
     const W = { d: 7, colon: 4, dot: 3, comma: 3, minus: 5, deg: 5, C: 6 };
     const total = parts.reduce((sum, [, k]) => sum + W[k], 0) - 1;
     let x = CW - PAD - total;                           // rechtsbündig
@@ -2120,7 +2133,8 @@ class LinzMonitorCombined extends HTMLElement {
     const st = this._hass && this._hass.states[c.entity];
     const t = st && st.attributes ? st.attributes.temperature : null;
     const hasTemp = typeof t === "number" && isFinite(t);
-    const PAD = 2, CW = 44, CH = 7 + 2 * PAD, SCROLL = 700;   // Platz für "-12,3°C", Scroll-Dauer in ms
+    const LD = !!(this._lwG && this._lwG.ld);                // Linz Dot: 13 Punkte hoch, gleiche Kastenhöhe
+    const PAD = 2, CW = LD ? 68 : 44, CH = (LD ? 13 : 7) + 2 * PAD, SCROLL = 700;   // Platz für "-12,3°C", Scroll-Dauer in ms
     let cells, delay = toNextSecond;
     if (c.led_clock_mode === "time") {
       cells = this._lwClockCells("time", new Date(now), t, CW, PAD);
@@ -2160,7 +2174,7 @@ class LinzMonitorCombined extends HTMLElement {
     const key = COLOR + "|" + (cv.clientWidth || 0) + "|" + cells.map(p => p[0] * 100 + p[1]).join(",");
     if (this._lwClockDrawn !== key) {
       this._lwClockDrawn = key;
-      this._lwPaint(cv, CW, CH, [[cells, COLOR]], LW_ASPECT, !!(this._lwG && this._lwG.round));
+      this._lwPaint(cv, CW, CH, [[cells, COLOR]], LD ? 1 : LW_ASPECT, !!(this._lwG && this._lwG.round));
     }
     return delay;
   }
@@ -2355,7 +2369,7 @@ class LinzMonitorCombined extends HTMLElement {
       const limit = ox + G.cols - right - 2, part = [];
       if (field.ticker) {
         const lead = txt.length - txt.trimStart().length;
-        this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, true);
+        this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, !G.ld);   // Linz Dot: Laufschrift proportional (keine Lücken bei i, l, t)
       } else {
         this._lwText(part, dx0, oy, txt, false);
       }
