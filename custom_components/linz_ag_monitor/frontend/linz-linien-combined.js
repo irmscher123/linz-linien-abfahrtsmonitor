@@ -2068,7 +2068,7 @@ class LinzMonitorCombined extends HTMLElement {
     this._lwTick();                                       // zeichnet nur, wenn sich etwas geändert hat
   }
 
-  /* LED-Fenster oben rechts, rechtsbündig. Wechselt (led_clock_mode "cycle", Standard):
+  /* LED-Fenster oben rechts, Inhalt mittig. Wechselt (led_clock_mode "cycle", Standard):
        Uhrzeit 8 s (Doppelpunkt blinkt) -> Datum 3 s -> Temperatur am Ort der Haltestelle 3 s.
      Jede neue Anzeige scrollt von rechts herein und schiebt die alte links hinaus.
      led_clock_mode "time": nur die Uhrzeit. Temperatur = Attribut "temperature" des Haltestellen-Sensors. */
@@ -2088,7 +2088,7 @@ class LinzMonitorCombined extends HTMLElement {
       // Linz Dot: gleiche Schrift wie die Tafel, Ziffern mit fester Breite (kein Springen der Uhr)
       const LW = { d: 9, colon: 3, dot: 3, comma: 3, minus: 7, deg: 5, C: 9 };
       const sum = parts.reduce((s2, [, k]) => s2 + LW[k], 0) - 1;
-      let lx = CW - PAD - sum;
+      let lx = Math.floor((CW - sum) / 2);                 // mittig im Fenster
       const lcells = [], blink = d.getSeconds() % 2 === 0;
       for (const [ch, k] of parts) {
         if (k === "d") { const g = LW_LD[ch]; this._lwText(lcells, lx + (g ? Math.floor((9 - g[0]) / 2) : 0), PAD, ch, true); }
@@ -2099,7 +2099,7 @@ class LinzMonitorCombined extends HTMLElement {
     }
     const W = { d: 7, colon: 4, dot: 3, comma: 3, minus: 5, deg: 5, C: 6 };
     const total = parts.reduce((sum, [, k]) => sum + W[k], 0) - 1;
-    let x = CW - PAD - total;                           // rechtsbündig
+    let x = Math.floor((CW - total) / 2);               // mittig im Fenster
     const cells = [], put = (xx, yy) => cells.push([xx, PAD + yy]);
     const blinkOn = d.getSeconds() % 2 === 0;
     for (const [ch, k] of parts) {
