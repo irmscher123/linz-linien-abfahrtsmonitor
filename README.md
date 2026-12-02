@@ -7,7 +7,7 @@
 **Live-Abfahrten der Linz AG Linien für Home Assistant – mit fünf Anzeige-Designs,<br>vom kompakten Listen-Layout bis zum originalgetreuen Nachbau der Haltestellen-Anzeige.**
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/badge/version-2.5.0-red.svg?style=for-the-badge)](https://github.com/irmscher123/linz-linien-abfahrtsmonitor/releases)
+[![version](https://img.shields.io/badge/version-2.5.1-red.svg?style=for-the-badge)](https://github.com/irmscher123/linz-linien-abfahrtsmonitor/releases)
 [![maintainer](https://img.shields.io/badge/maintainer-irmscher123-green.svg?style=for-the-badge)](https://github.com/irmscher123)
 
 <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/dashboards.png" width="900" alt="Die Designs Maxi, Midi, Mini, LED-Wall und Haltestellen-Säule">
@@ -96,7 +96,7 @@ Abweichungen vom Fahrplan stehen neben der Zeit: Verspätung rot `(+4)`, Verfrü
 Eine Abfahrtstafel als echte Punktmatrix über die volle Kartenbreite.
 
 - **Kopf:** Haltestellenname groß, Spaltenköpfe „Linie / Ziel / Abfahrt“ und ein kleines LED-Fenster oben rechts: Uhrzeit (8 s, Doppelpunkt blinkt), Datum und Temperatur am Ort der Haltestelle (je 3 s) im Wechsel – wie ein Kreisel: das Datum kommt von rechts, die Temperatur von unten, die Uhrzeit wieder von links. Oder nur die Uhrzeit.
-- **Schrift wählbar:** „Punktmatrix fein“ (5×7, Liniennummer und Abfahrt fett) oder „Lightdot kräftig“ (13×9 Punkte, sehr kräftig, Umlaute und ß ergänzt).
+- **Schrift wählbar:** „Punktmatrix fein“ (5×7, Liniennummer und Abfahrt fett) oder „Linz Dot kräftig“ (eigene Schrift, 13 Punkte hoch, runde Punkte, mit Umlauten, ß und Warndreieck).
 - **Abfahrt jetzt:** wahlweise „sofort“ oder zwei eng nebeneinander stehende Sterne, die im Sekundentakt abwechselnd blinken.
 - **Abweichung vom Fahrplan** klein vor den Minuten, z. B. `+4` – rot bei Verspätung, blau bei Verfrühung. Wählbar: beides, nur Verspätungen oder keine.
 - **Ab 60 Minuten** oder mit Zeitanzeige „Uhrzeit“ steht die Abfahrtszeit statt der Minuten.
@@ -232,7 +232,7 @@ led_text_color: "#e8e8e8"    # Name und Spaltenköpfe
 led_clock: true              # LED-Fenster oben rechts
 led_clock_mode: ""           # "" = Uhrzeit/Datum/Temperatur im Wechsel, "time" = nur Uhrzeit
 led_now: ""                  # "" = sofort, "stars" = zwei blinkende Sterne
-led_font: ""                 # "" = Punktmatrix fein, "lightdot" = Lightdot kräftig (13×9)
+led_font: ""                 # "" = Punktmatrix fein, "linzdot" = Linz Dot kräftig (13 Punkte, rund)
 # led_style: classic         # frühere Darstellung
 ```
 </details>
@@ -305,7 +305,7 @@ stele_compact: false         # true = nur LED-Zeilen
 | `led_text_color` | Haltestellenname und Spaltenköpfe | `#e8e8e8` |
 | `led_clock` | LED-Fenster oben rechts anzeigen | `true` |
 | `led_clock_mode` | leer = Uhrzeit, Datum und Temperatur im Wechsel, `time` = nur Uhrzeit | Wechsel |
-| `led_font` | Schrift der Tafel: leer = Punktmatrix fein (5×7), `lightdot` = Lightdot kräftig (13×9) | fein |
+| `led_font` | Schrift der Tafel: leer = Punktmatrix fein (5×7), `linzdot` = Linz Dot kräftig (13 Punkte hoch, runde Punkte) | fein |
 | `led_now` | Abfahrt jetzt: leer = „sofort“, `stars` = zwei blinkende Sterne | „sofort“ |
 </details>
 
@@ -362,8 +362,6 @@ Diese bitte unter **Einstellungen → Dashboards → Ressourcen** entfernen. Die
 ---
 
 <div align="center">
-
-Schrift „Lightdot 13x9“ von presidentmendes, Lizenz [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) – um Umlaute und weitere Zeichen ergänzt.
 
 Gefällt dir das Projekt?
 
