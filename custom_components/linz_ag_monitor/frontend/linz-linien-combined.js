@@ -2017,6 +2017,8 @@ class LinzMonitorCombined extends HTMLElement {
           .lw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw; margin-bottom: 1.6cqw; }
           .lw-title { font-size: 6.4cqw; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           .lw-head { align-items: center; }
+          .lw-name { display: flex; align-items: center; gap: 1.6cqw; min-width: 0; flex: 1 1 auto; }
+          .lw-logo { flex: 0 0 auto; height: 6.8cqw; width: 6.8cqw; object-fit: contain; }
           .lw-clockbox { flex: 0 0 auto; width: 22.5cqw; background: #161616; border: 0.6cqw solid #2a2a2a; }
           .lw-clockbox canvas { display: block; width: 100%; }
           .lw-labels { position: relative; height: 4.6cqw; font-size: 3cqw; margin-bottom: 1cqw; }
@@ -2028,7 +2030,7 @@ class LinzMonitorCombined extends HTMLElement {
           <div class="lw-wrap">
             <div class="lw-bar"></div>
             <div class="lw-inner">
-              <div class="lw-head"><div class="lw-title" id="lw-title"></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
+              <div class="lw-head"><div class="lw-name"><img class="lw-logo" alt="" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png"><div class="lw-title" id="lw-title"></div></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
               <div class="lw-labels">
                 <span style="left:0">Linie</span>
                 <span style="left:calc(0.7cqw + ${pct(LW_PAD + G.destX - 1.5)})">Ziel</span>
