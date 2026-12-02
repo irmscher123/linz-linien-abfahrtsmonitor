@@ -685,7 +685,7 @@ class LinzMonitorCombined extends HTMLElement {
     // Takt der LED-Wall und des LED-Fensters hier wieder starten (sonst bleibt das Fenster leer).
     if (this._currentLayout === "ledm" && this._lwRows) {
       this._lwDrawn = null; this._lwClockDrawn = null;
-      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
+      if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
       if (this._lwRO && this.querySelector("#lw-board")) this._lwRO.observe(this.querySelector("#lw-board"));
       this._lwClockLoop();
       this._lwTick();
@@ -1842,23 +1842,29 @@ class LinzMonitorCombined extends HTMLElement {
   /* Zielfeld-Text zum Zeitpunkt "now":
      - Ziel: steht; ist es zu lang, läuft es Feld für Feld nach links (Pause am Anfang und Ende)
      - Sonderinformation: läuft immer als Laufschrift von rechts herein und links hinaus */
-  _steleField(row, width, now) {
+  /* px (nur LED-Matrix): { field: Breite des Feldes in Punkten, textW: (text) => Breite in Punkten, speed: Punkte/s }
+     -> Laufschrift gleitet Punkt für Punkt statt zeichenweise zu springen. */
+  _steleField(row, width, now, px = null) {
     const HOLD_START = 2000, HOLD_END = 1500, STEP = 330, SHOW_DEST = 6000, TICKER_STEP = 250;
     const segs = row.segments;
-    const holdFor = (seg) => seg.ticker ? TICKER_STEP : (seg.text.length > width ? HOLD_START : SHOW_DEST);
+    const holdFor = (seg) => seg.ticker
+      ? (px ? Math.ceil((px.field + px.textW(seg.text)) * 1000 / px.speed) : TICKER_STEP)
+      : (seg.text.length > width ? HOLD_START : SHOW_DEST);
     let st = this._steleAnim.get(row.id);
-    const sig = segs.map(x => x.text).join("|");
+    const sig = segs.map(x => x.text).join("|") + (px ? "|px" + px.field : "");
     if (!st || st.sig !== sig) {
-      st = { seg: 0, off: 0, phase: "start", until: now + holdFor(segs[0]), sig };
+      st = { seg: 0, off: 0, phase: "start", start: now, until: now + holdFor(segs[0]), sig };
       this._steleAnim.set(row.id, st);
     }
     const next = () => {
       st.seg = (st.seg + 1) % segs.length; st.off = 0; st.phase = "start";
+      st.start = st.until;
       st.until += holdFor(segs[st.seg]);
     };
     let guard = 0;
     while (now >= st.until && guard++ < 400) {
       const seg = segs[st.seg];
+      if (seg.ticker && px) { next(); continue; }        // Laufschrift ganz durchgelaufen
       if (seg.ticker) {
         // Laufschrift: Text kommt von rechts, läuft durch und verschwindet links
         st.off++;
@@ -1881,6 +1887,7 @@ class LinzMonitorCombined extends HTMLElement {
       }
     }
     const seg = segs[st.seg] || { text: "", ticker: false };
+    if (seg.ticker && px) return { text: seg.text, ticker: true, px: Math.max(0, Math.floor((now - st.start) * px.speed / 1000)) };
     if (seg.ticker) {
       const band = " ".repeat(width) + seg.text + " ".repeat(width);
       return { text: band.slice(st.off, st.off + width), ticker: true };
@@ -2063,7 +2070,7 @@ class LinzMonitorCombined extends HTMLElement {
     });
     this._lwRows = rows; this._lwCount = count;
     this._steleAnim = this._steleAnim || new Map();
-    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 120);
+    if (!this._lwTimer) this._lwTimer = setInterval(() => this._lwTick(), 33);   // ~30 Bilder/s, solange eine Laufschrift läuft
     if (!this._lwClockTimer) this._lwClockLoop();
     this._lwTick();                                       // zeichnet nur, wenn sich etwas geändert hat
   }
@@ -2286,6 +2293,10 @@ class LinzMonitorCombined extends HTMLElement {
     if (document.hidden) return;
     const cv = this.querySelector("#lw-board");
     if (!cv) return;
+    // Ohne Laufschrift reicht der langsame Takt (Sterne, Zielwechsel) – spart Rechenzeit
+    const tNow = Date.now();
+    if (!this._lwHasTicker && this._lwDrawn && tNow - (this._lwLastTick || 0) < 115) return;
+    this._lwLastTick = tNow;
     const LED = this._config.led_color || "#FF9900";
     const NUM = this._config.led_num_color || "#ffffff";
     const RED = this._config.led_cancel_color || "#ff3b30";
@@ -2301,6 +2312,7 @@ class LinzMonitorCombined extends HTMLElement {
       return w;
     };
     // 1. Inhalt jeder Zeile bestimmen (billig)
+    let hasTicker = false;
     const plan = this._lwRows.map((r) => {
       let right;
       if (r.time.stars) right = 14;
@@ -2313,13 +2325,16 @@ class LinzMonitorCombined extends HTMLElement {
       // Platz dafür wird in solchen Zeilen immer freigehalten, damit das Ziel nicht springt.
       const canWarn = r.cancelled || r.segments.some(sg => sg.ticker);
       const fw = Math.max(4, Math.floor((G.cols - G.destX - (canWarn ? G.warnW : 0) - right - 2) / G.unit));
-      const field = this._steleField(r, fw, now);
+      const fieldPx = G.cols - G.destX - (canWarn ? G.warnW : 0) - right - (G.ld ? 8 : 5);   // Abstand zur Abfahrtszeit
+      const field = this._steleField(r, fw, now, { field: fieldPx, textW: (t) => width(t, false), speed: G.ld ? 30 : 20 });
+      if (field.ticker) hasTicker = true;
       const anim = this._steleAnim && this._steleAnim.get(r.id);
       const warn = canWarn && !!anim && anim.seg > 0;          // Segment 0 = Ziel
-      return { r, right, field, warn, dTxt, star: r.time.stars ? starLeft : null };
+      return { r, right, field, fieldPx, warn, dTxt, star: r.time.stars ? starLeft : null };
     });
     const key = LED + NUM + RED + "|" + (cv.clientWidth || 0) + "|" + this._lwCount + "|" +
-      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text].join("¦")).join("\n");
+      plan.map(p => [p.r.line, p.r.cancelled ? 1 : 0, p.warn ? 1 : 0, JSON.stringify(p.r.time), p.star, p.field.ticker ? 1 : 0, p.field.text, p.field.px].join("¦")).join("\n");
+    this._lwHasTicker = hasTicker;
     if (this._lwDrawn === key) return;
     this._lwDrawn = key;
     // 2. Punkte berechnen
@@ -2367,13 +2382,19 @@ class LinzMonitorCombined extends HTMLElement {
       // Ziel; Laufschrift (Hinweise) kommt ganz rechts herein: führende Leerzeichen volle Zeichenbreite
       const txt = field.text.replace(/\s+$/, "");
       const limit = ox + G.cols - right - 2, part = [];
-      if (field.ticker) {
+      let left = -1e9, lim = limit;
+      if (field.ticker && field.px !== undefined) {
+        lim = dx0 + plan[i].fieldPx;
+        // Laufschrift kommt am rechten Rand herein und gleitet Punkt für Punkt nach links hinaus
+        this._lwText(part, dx0 + plan[i].fieldPx - field.px, oy, txt.trimStart(), false);
+        left = dx0;
+      } else if (field.ticker) {
         const lead = txt.length - txt.trimStart().length;
-        this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, !G.ld);   // Linz Dot: Laufschrift proportional (keine Lücken bei i, l, t)
+        this._lwText(part, dx0 + lead * G.unit, oy, txt.trimStart(), false, !G.ld);
       } else {
         this._lwText(part, dx0, oy, txt, false);
       }
-      for (const p of part) if (p[0] < limit) destL.push(p);
+      for (const p of part) if (p[0] < lim && p[0] >= left) destL.push(p);
     });
     // 3. Zeichnen
     this._lwPaint(cv, W, H, [[cells, LED], [nums, NUM], [reds, RED], [lates, "#ff5252"], [earlies, "#4da3ff"]], G.aspect, !!G.round);
