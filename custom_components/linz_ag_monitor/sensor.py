@@ -3,6 +3,7 @@ import asyncio
 import aiohttp
 import random
 from datetime import timedelta
+from homeassistant.util import slugify
 import homeassistant.util.dt as dt_util
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -291,7 +292,11 @@ class LinzAGDepartureSensor(CoordinatorEntity, SensorEntity):
         else:
             self._attr_name = f"Abfahrt {index + 1}"
             
-        self._attr_unique_id = f"linz_ag_{stop_id}_{entry_id}_{index}"
+        self._attr_unique_id = f"linz_ag_{stop_id}_{entry_id}_{index}"   # intern, bleibt gleich (sonst doppelte Sensoren)
+        # Entitäts-ID für NEUE Haltestellen: sensor.monitor_linz_<haltestelle>_nachste_abfahrt / _abfahrt_2 …
+        # Bereits angelegte Sensoren behalten ihre ID (Home Assistant nimmt dann die gespeicherte).
+        suffix = "nachste_abfahrt" if index == 0 else f"abfahrt_{index + 1}"
+        self.entity_id = f"sensor.monitor_linz_{slugify(name or str(stop_id))}_{suffix}"
         self._attr_icon = "mdi:tram"
         # Herkunft der Daten (wird in Home Assistant bei der Entität angezeigt)
         self._attr_attribution = "Datenquelle: LINZ AG (linzag.at)"
