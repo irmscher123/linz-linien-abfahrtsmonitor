@@ -1,13 +1,18 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/logo2026.png" width="180" alt="Linz Linien Logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/logo-dunkel.png">
+  <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/logo-hell.png" width="420" alt="Abfahrtsmonitor – Abfahrten in Linz für Home Assistant">
+</picture>
 
 # Linz Linien Abfahrtsmonitor
 
-**Live-Abfahrten der Linz AG Linien für Home Assistant – mit fünf Anzeige-Designs,<br>vom kompakten Listen-Layout bis zum originalgetreuen Nachbau der Haltestellen-Anzeige.**
+**Live-Abfahrten der Linzer Öffis für Home Assistant – mit fünf Anzeige-Designs,<br>vom kompakten Listen-Layout bis zur Tafel im Stil der Haltestellen-Anzeigen.**
+
+<sub>Inoffizielles Projekt – nicht von der LINZ AG. Datenquelle: <a href="https://www.linzag.at">linzag.at</a>. Siehe <a href="#rechtliches">Rechtliches</a>.</sub>
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/badge/version-2.5.2-red.svg?style=for-the-badge)](https://github.com/irmscher123/linz-linien-abfahrtsmonitor/releases)
+[![version](https://img.shields.io/badge/version-3.0.0-red.svg?style=for-the-badge)](https://github.com/irmscher123/linz-linien-abfahrtsmonitor/releases)
 [![maintainer](https://img.shields.io/badge/maintainer-irmscher123-green.svg?style=for-the-badge)](https://github.com/irmscher123)
 
 <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/dashboards.png" width="900" alt="Die Designs Maxi, Midi, Mini, LED-Wall und Haltestellen-Säule">
@@ -29,6 +34,7 @@
 6. [Konfiguration per YAML](#konfiguration-per-yaml)
 7. [Alle Optionen](#alle-optionen)
 8. [Häufige Fragen](#häufige-fragen)
+9. [Rechtliches](#rechtliches)
 
 ---
 
@@ -57,7 +63,7 @@
 ### 2 · Haltestelle hinzufügen
 
 1. **Einstellungen** → **Geräte & Dienste** → **Integration hinzufügen**.
-2. Nach **Linz AG Monitor** suchen.
+2. Nach **Linz Linien Abfahrtsmonitor** suchen.
 3. **Textsuche** oder **Kartensuche** wählen und die Haltestelle aus der Liste auswählen.
 
 Für jede Haltestelle entsteht ein **Gerät mit 5 Sensoren** für die nächsten 5 Abfahrten. Weitere Haltestellen fügst du genauso hinzu.
@@ -114,7 +120,7 @@ Eine Abfahrtstafel als echte Punktmatrix über die volle Kartenbreite.
   <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/haltestelle-animation.gif" width="320" alt="Haltestellen-Säule mit Laufschrift">
 </p>
 
-Originalgetreuer Nachbau der Anzeige an den Linz-AG-Haltestellen (DFI) – die Tafel selbst, ohne Mast. Mit H-Schild, Haltestellenname, Linien-Zeile, Spaltenköpfen und dem Linz AG Linien Logo.
+Nachempfunden den Anzeigen an Linzer Haltestellen (DFI) – die Tafel selbst, ohne Mast. Mit H-Schild, Haltestellenname, Linien-Zeile, Spaltenköpfen und dem Hinweis „Datenquelle: linzag.at“ unten rechts (statt dessen kann ein eigenes Bild gezeigt werden).
 
 **Jede LED-Zeile hat 24 gleich große Felder – wie am Original:**
 
@@ -322,7 +328,7 @@ stele_compact: false         # true = nur LED-Zeilen
 | `stele_once` | `fill` = jede Linie zuerst einmal, `only` = jede Linie nur einmal | leer |
 | `stele_lines` | Text der Linien-Zeile im Kopf, z. B. `"27,41,43"` | automatisch |
 | `stele_compact` | nur LED-Zeilen, ohne Kopf und Logo | `false` |
-| `stele_footer_image` | eigenes Bild unten rechts statt Linz AG Logo | Logo |
+| `stele_footer_image` | eigenes Bild unten rechts statt „Datenquelle: linzag.at“ | – |
 </details>
 
 ---
@@ -358,6 +364,22 @@ Im Editor muss der Sensor **„Nächste Abfahrt“** gewählt sein – nicht „
 
 Diese bitte unter **Einstellungen → Dashboards → Ressourcen** entfernen. Die kombinierte Karte ersetzt sie und wird automatisch geladen.
 </details>
+
+---
+
+## Rechtliches
+
+**Inoffizielles Projekt.** Der Linz Linien Abfahrtsmonitor ist ein privates Hobbyprojekt. Er wird weder von der LINZ AG noch von der LINZ LINIEN GmbH betrieben, unterstützt oder geprüft und steht in keiner Verbindung zu ihnen.
+
+**Datenquelle.** Haltestellen, Abfahrten, Verspätungen und Hinweise stammen von der LINZ AG ([linzag.at](https://www.linzag.at)). Die Integration fragt sie direkt von deinem Home Assistant aus ab (alle 60 Sekunden pro Haltestelle) und zeigt sie unverändert an. Für die Nutzung der Daten gelten die Bedingungen der LINZ AG. Bitte das Abfrage-Intervall nicht verkürzen, damit die Server der LINZ AG nicht unnötig belastet werden.
+
+**Keine Gewähr.** Alle Angaben ohne Gewähr. Maßgeblich sind die offiziellen Fahrpläne und Auskünfte der LINZ AG. Für verpasste Verbindungen, falsche oder fehlende Daten und Ausfälle der Datenquelle wird keine Haftung übernommen. Die Nutzung erfolgt auf eigenes Risiko.
+
+**Marken.** „LINZ AG“, „LINZ AG LINIEN“ und die zugehörigen Logos sind Marken der LINZ AG. Sie werden hier nur verwendet, um die Herkunft der Daten zu nennen. Dieses Projekt verwendet keine Logos der LINZ AG. Weitere genannte Namen (z. B. Home Assistant, HACS) gehören ihren jeweiligen Inhabern.
+
+**Eigene Gestaltung.** Logo, Symbol und die LED-Schrift „Linz Dot 13“ wurden für dieses Projekt selbst gestaltet. Das H-Haltestellenschild entspricht dem allgemeinen Verkehrszeichen „Haltestelle“ nach der österreichischen StVO.
+
+**Datenschutz.** Die Integration sammelt keine Daten und sendet nichts an den Entwickler. Es gibt nur Anfragen von deinem Home Assistant an linzag.at (Haltestellensuche und Abfahrten). Dabei sieht die LINZ AG, wie bei jedem Webseitenaufruf, die IP-Adresse deines Anschlusses. Für die Temperatur im LED-Fenster fragt Home Assistant zusätzlich den Wetterdienst Open-Meteo mit den ungefähren Koordinaten der Haltestelle ab (Wetterdaten: [Open-Meteo.com](https://open-meteo.com), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Die Karte lädt ihre Schrift (Standard „Exo 2“, bei der LED-Wall im Stil „Klassisch“ „DotGothic16“) im Browser von Google Fonts. Wer das nicht möchte, trägt im Karten-Editor unter „Schriftart“ eine Systemschrift wie Arial ein.
 
 ---
 
