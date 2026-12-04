@@ -12,7 +12,7 @@
 <sub>Inoffizielles Projekt – nicht von der LINZ AG. Datenquelle: <a href="https://www.linzag.at">linzag.at</a>. Siehe <a href="#rechtliches">Rechtliches</a>.</sub>
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/badge/version-3.0.0-red.svg?style=for-the-badge)](https://github.com/irmscher123/abfahrtsmonitor-linz/releases)
+[![version](https://img.shields.io/badge/version-3.0.1-red.svg?style=for-the-badge)](https://github.com/irmscher123/abfahrtsmonitor-linz/releases)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![maintainer](https://img.shields.io/badge/maintainer-irmscher123-green.svg?style=for-the-badge)](https://github.com/irmscher123)
 
