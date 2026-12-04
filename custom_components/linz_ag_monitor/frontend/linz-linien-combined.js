@@ -50,6 +50,20 @@ const STANDARD_ROUTES = {
 /* Haltestellen-Schild (österreichisches Verkehrszeichen „Haltestelle“), selbst gezeichnet – kein Nachladen von fremden Servern */
 const STOP_SIGN = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23ffd21f' stroke='%23008c4a' stroke-width='9'/%3E%3Cpath d='M31 24h11v21h16V24h11v52H58V55H42v21H31z' fill='%23008c4a'/%3E%3C/svg%3E";
 
+/* Fahrzeug-Symbol je Linie (für "Abfahrt jetzt" in Midi und Mini)
+   1–9, 50, N82, N84 = Straßenbahn · 40–49 = Oberleitungsbus · 101–199, N83 = Citybus · sonst Autobus */
+const vehicleIcon = (line) => {
+  const l = String(line || "").toUpperCase().replace(/\s+/g, "");
+  if (l === "N82" || l === "N84") return "mdi:tram";
+  if (l === "N83") return "mdi:van-passenger";
+  const n = parseInt(l, 10);
+  if (isNaN(n)) return "mdi:bus";
+  if ((n >= 1 && n <= 9) || n === 50) return "mdi:tram";
+  if (n >= 40 && n <= 49) return "mdi:bus-electric";
+  if (n >= 101 && n <= 199) return "mdi:van-passenger";
+  return "mdi:bus";
+};
+
 // LED-Raster der Haltestellen-Säule: 24 Zeichen, Zeichenfeld 10 x 16 Punkte, Glyphe 8 x 14 Punkte
 const STELE_COLS = 24;
 const STELE_PIX_W = 8;                // ein Feld hat 8 x 16 LED-Plättchen (wie an der echten Anzeige)
@@ -1430,7 +1444,7 @@ class LinzMonitorCombined extends HTMLElement {
       const delayText = !isCancelled ? this._delayTag(d, "delay-red") : "";
 
       if (isCancelled) setTime(`<span style="text-decoration: line-through; color: #ff5252; opacity: 0.9;">${d.scheduled}</span>`);
-      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="${STOP_SIGN}" alt="jetzt" title="Abfahrt jetzt" style="width:22px;height:22px;object-fit:contain;"></div>`);
+      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;" title="Abfahrt jetzt"><ha-icon icon="${vehicleIcon(d.line)}" style="--mdc-icon-size:22px;color:${LINE_COLORS[cleanL] || "#4caf50"};"></ha-icon></div>`);
       else if (this._config.time_format === "absolute" || d.isGone || d.countdown >= 45) setTime(`${delayText}${d.scheduled}`);
       else setTime(`${delayText}${d.countdown}<span style="font-size:${TIME_S-3}px;opacity:0.6;margin-left:2px">Min</span>`);
 
@@ -1587,7 +1601,7 @@ class LinzMonitorCombined extends HTMLElement {
       const delayText = !isCancelled ? this._delayTag(d, "delay-red") : "";
 
       if (isCancelled) setTime(`<span style="text-decoration: line-through; color: #ff5252; opacity: 0.9;">${d.scheduled}</span>`);
-      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="${STOP_SIGN}" alt="jetzt" title="Abfahrt jetzt" style="width:${Math.round(B_SIZE*0.8)}px;height:${Math.round(B_SIZE*0.8)}px;object-fit:contain;"></div>`);
+      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;" title="Abfahrt jetzt"><ha-icon icon="${vehicleIcon(d.line)}" style="--mdc-icon-size:${Math.round(B_SIZE*0.9)}px;color:${LINE_COLORS[cleanL] || "#4caf50"};"></ha-icon></div>`);
       else if (this._config.time_format === "absolute" || d.isGone || d.countdown >= 45) setTime(`${delayText}${d.scheduled}`);
       else setTime(`${delayText}${d.countdown}`);
 
