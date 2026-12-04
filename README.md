@@ -73,7 +73,7 @@ Für jede Haltestelle entsteht ein **Gerät mit 5 Sensoren** für die nächsten 
 
 Dashboard bearbeiten → **Karte hinzufügen** → **LinzAG Linien Monitor**.
 
-Im Editor zuerst die **Haltestelle** wählen – das ist immer der Sensor **„Nächste Abfahrt“** (`sensor.<haltestelle>_nachste_abfahrt`), er enthält die komplette Abfahrtsliste. Danach Layout und Darstellung einstellen.
+Im Editor zuerst die **Haltestelle** wählen – das ist immer der Sensor **„Nächste Abfahrt“** (`sensor.monitor_linz_<haltestelle>_nachste_abfahrt`, bei Haltestellen aus Versionen vor 3.0 `sensor.<haltestelle>_nachste_abfahrt`), er enthält die komplette Abfahrtsliste. Danach Layout und Darstellung einstellen.
 
 > **Updates:** Neue Versionen erscheinen in HACS. Nach dem Update den Browser neu laden (Strg + F5 bzw. App neu öffnen). Wenn sich die Integration selbst geändert hat, steht das in den Release-Notizen – dann zusätzlich Home Assistant neu starten.
 
@@ -190,6 +190,8 @@ Pro Haltestelle legt die Integration ein Gerät mit 5 Sensoren an:
 | `…_nachste_abfahrt` | nächste Abfahrt als Klartext, z. B. `1 Universität 14:30 (5 Min)` oder `3 Traun (Jetzt)` – **für die Karte** |
 | `…_abfahrt_2` bis `…_abfahrt_5` | die folgenden Abfahrten |
 
+Die Entitäts-IDs neuer Haltestellen beginnen mit `sensor.monitor_linz_`, z. B. `sensor.monitor_linz_hauptbahnhof_nachste_abfahrt`. Haltestellen, die schon vor Version 3.0 angelegt wurden, behalten ihre bisherigen IDs – Karten und Automationen laufen unverändert weiter.
+
 Der Sensor **„Nächste Abfahrt“** hat zusätzlich diese Attribute:
 
 | Attribut | Inhalt |
@@ -212,7 +214,7 @@ Alles geht im Editor – wer lieber YAML schreibt, findet hier Beispiele.
 
 ```yaml
 type: custom:linz-monitor-combined
-entity: sensor.haltestelle_hauptbahnhof_nachste_abfahrt
+entity: sensor.monitor_linz_hauptbahnhof_nachste_abfahrt
 layout: midi
 anzahl: 8
 row_height: 38
@@ -228,7 +230,7 @@ sortierung: echtzeit     # echtzeit | plan
 
 ```yaml
 type: custom:linz-monitor-combined
-entity: sensor.haltestelle_hauptbahnhof_nachste_abfahrt
+entity: sensor.monitor_linz_hauptbahnhof_nachste_abfahrt
 layout: led
 anzahl: 6
 led_color: "#ff9900"         # Ziel
@@ -249,7 +251,7 @@ led_font: ""                 # "" = Punktmatrix fein, "linzdot" = Linz Dot kräf
 
 ```yaml
 type: custom:linz-monitor-combined
-entity: sensor.haltestelle_hauptbahnhof_nachste_abfahrt
+entity: sensor.monitor_linz_hauptbahnhof_nachste_abfahrt
 layout: stele
 anzahl: 4                    # wie am Original 3–4 Zeilen
 stele_led_color: "#4dff5e"
