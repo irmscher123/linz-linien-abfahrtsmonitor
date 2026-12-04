@@ -1656,7 +1656,7 @@ class LinzMonitorCombined extends HTMLElement {
   }
 
   /* ==================================================================================
-     RENDER: HALTESTELLEN-SÄULE (Nachbau der Linz AG Anzeige an der Haltestelle)
+     RENDER: HALTESTELLEN-SÄULE (im Stil der Anzeigen an Linzer Haltestellen)
      Nur die Tafel selbst – ohne Mast, ohne Kartenhintergrund.
      ================================================================================== */
   _renderStele(state, departures) {
@@ -2570,7 +2570,7 @@ if (!customElements.get("linz-monitor-combined")) {
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === "linz-monitor-combined")) window.customCards.push({
   type: "linz-monitor-combined",
-  name: "LinzAG Linien Monitor",
+  name: "Abfahrtsmonitor Linz",
   description: "Maxi, Midi, Mini, LED Wall und Haltestellen-Säule in einer Karte.",
   preview: true
 });
