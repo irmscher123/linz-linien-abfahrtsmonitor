@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Linz AG Station",
+        "title": "Abfahrtsmonitor Linz – Stop",
         "description": "How would you like to search?",
         "menu_options": {
           "text_search": "Search by name (Text)",

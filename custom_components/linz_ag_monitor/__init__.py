@@ -8,7 +8,7 @@ from homeassistant.helpers import config_validation as cv
 
 DOMAIN = "linz_ag_monitor"
 PLATFORMS = ["sensor"]
-VERSION = "2.5.2"
+VERSION = "3.0.0"
 
 URL_BASE = "/linz_ag_monitor"
 CARD_FILE = "linz-linien-combined.js"
@@ -30,7 +30,7 @@ async def async_setup(hass: HomeAssistant, config: dict):
             StaticPathConfig(URL_BASE, str(frontend_path), cache_headers=True)
         ])
         add_extra_js_url(hass, f"{URL_BASE}/{CARD_FILE}?v={VERSION}")
-        _LOGGER.debug("Linz AG Monitor Karte registriert unter: %s", URL_BASE)
+        _LOGGER.debug("Abfahrtsmonitor-Karte registriert unter: %s", URL_BASE)
 
     return True
 

@@ -1,16 +1,22 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/logo2026.png" width="180" alt="Linz Linien Logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/logo-dunkel.png">
+  <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/logo-hell.png" width="420" alt="Abfahrtsmonitor – Abfahrten in Linz für Home Assistant">
+</picture>
 
-# Linz Linien Abfahrtsmonitor
+# Abfahrtsmonitor Linz
 
-**Live-Abfahrten der Linz AG Linien für Home Assistant – mit fünf Anzeige-Designs,<br>vom kompakten Listen-Layout bis zum originalgetreuen Nachbau der Haltestellen-Anzeige.**
+**Live-Abfahrten der Linzer Öffis für Home Assistant – mit fünf Anzeige-Designs,<br>vom kompakten Listen-Layout bis zur Tafel im Stil der Haltestellen-Anzeigen.**
+
+<sub>Inoffizielles Projekt – nicht von der LINZ AG. Datenquelle: <a href="https://www.linzag.at">linzag.at</a>. Siehe <a href="#rechtliches">Rechtliches</a>.</sub>
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/badge/version-2.5.2-red.svg?style=for-the-badge)](https://github.com/irmscher123/linz-linien-abfahrtsmonitor/releases)
+[![version](https://img.shields.io/badge/version-3.0.0-red.svg?style=for-the-badge)](https://github.com/irmscher123/abfahrtsmonitor-linz/releases)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![maintainer](https://img.shields.io/badge/maintainer-irmscher123-green.svg?style=for-the-badge)](https://github.com/irmscher123)
 
-<img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/dashboards.png" width="900" alt="Die Designs Maxi, Midi, Mini, LED-Wall und Haltestellen-Säule">
+<img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/dashboards.png" width="900" alt="Die Designs Maxi, Midi, Mini, LED-Wall und Haltestellen-Säule">
 
 </div>
 
@@ -29,6 +35,7 @@
 6. [Konfiguration per YAML](#konfiguration-per-yaml)
 7. [Alle Optionen](#alle-optionen)
 8. [Häufige Fragen](#häufige-fragen)
+9. [Rechtliches](#rechtliches)
 
 ---
 
@@ -51,13 +58,13 @@
 ### 1 · Über HACS installieren
 
 1. **HACS** öffnen → oben rechts **⋮** → **Benutzerdefinierte Repositories**.
-2. `https://github.com/irmscher123/linz-linien-abfahrtsmonitor` eintragen, Typ **Integration**.
-3. **Linz Linien Abfahrtsmonitor** suchen, installieren und **Home Assistant neu starten**.
+2. `https://github.com/irmscher123/abfahrtsmonitor-linz` eintragen, Typ **Integration**.
+3. **Abfahrtsmonitor Linz** suchen, installieren und **Home Assistant neu starten**.
 
 ### 2 · Haltestelle hinzufügen
 
 1. **Einstellungen** → **Geräte & Dienste** → **Integration hinzufügen**.
-2. Nach **Linz AG Monitor** suchen.
+2. Nach **Abfahrtsmonitor Linz** suchen.
 3. **Textsuche** oder **Kartensuche** wählen und die Haltestelle aus der Liste auswählen.
 
 Für jede Haltestelle entsteht ein **Gerät mit 5 Sensoren** für die nächsten 5 Abfahrten. Weitere Haltestellen fügst du genauso hinzu.
@@ -76,7 +83,7 @@ Im Editor zuerst die **Haltestelle** wählen – das ist immer der Sensor **„N
 
 | Maxi | Midi | Mini | LED-Wall | Haltestellen-Säule |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/v1.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/v2.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/v3.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/ledwall.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/haltestelle.png" width="140"> |
+| <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/v1.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/v2.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/v3.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/ledwall.png" width="170"> | <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/haltestelle.png" width="140"> |
 | `layout: maxi` | `layout: midi` | `layout: mini` | `layout: led` | `layout: stele` |
 
 ### Maxi · Midi · Mini
@@ -91,7 +98,7 @@ Abweichungen vom Fahrplan stehen neben der Zeit: Verspätung rot `(+4)`, Verfrü
 
 ### LED-Wall
 
-<img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/ledwall.png" width="520" alt="LED-Wall als Punktmatrix">
+<img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/ledwall.png" width="520" alt="LED-Wall als Punktmatrix">
 
 Eine Abfahrtstafel als echte Punktmatrix über die volle Kartenbreite.
 
@@ -109,12 +116,12 @@ Eine Abfahrtstafel als echte Punktmatrix über die volle Kartenbreite.
 ### Haltestellen-Säule
 
 <p>
-  <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/haltestelle.png" width="320" alt="Haltestellen-Säule">
+  <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/haltestelle.png" width="320" alt="Haltestellen-Säule">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/haltestelle-animation.gif" width="320" alt="Haltestellen-Säule mit Laufschrift">
+  <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/haltestelle-animation.gif" width="320" alt="Haltestellen-Säule mit Laufschrift">
 </p>
 
-Originalgetreuer Nachbau der Anzeige an den Linz-AG-Haltestellen (DFI) – die Tafel selbst, ohne Mast. Mit H-Schild, Haltestellenname, Linien-Zeile, Spaltenköpfen und dem Linz AG Linien Logo.
+Nachempfunden den Anzeigen an Linzer Haltestellen (DFI) – die Tafel selbst, ohne Mast. Mit H-Schild, Haltestellenname, Linien-Zeile, Spaltenköpfen und dem Hinweis „Datenquelle: linzag.at“ unten rechts (statt dessen kann ein eigenes Bild gezeigt werden).
 
 **Jede LED-Zeile hat 24 gleich große Felder – wie am Original:**
 
@@ -158,7 +165,7 @@ Originalgetreuer Nachbau der Anzeige an den Linz-AG-Haltestellen (DFI) – die T
 - **Jede Linie zuerst einmal:** Damit eine Bim im 3-Minuten-Takt die Busse nicht von der Tafel verdrängt, zeigt die Säule zuerst die nächste Abfahrt jeder Linie und füllt freie Zeilen auf – oder zeigt jede Linie nur einmal. Jede Richtung zählt extra.
 - **Kompakt-Modus (Badge):** nur die LED-Zeilen, ohne Kopf und Logo – mit `anzahl: 1` eine einzeilige Anzeige.
 
-  <img src="https://raw.githubusercontent.com/irmscher123/linz-linien-abfahrtsmonitor/main/pictures/haltestelle-kompakt.png" width="420" alt="Haltestellen-Säule kompakt">
+  <img src="https://raw.githubusercontent.com/irmscher123/abfahrtsmonitor-linz/main/pictures/haltestelle-kompakt.png" width="420" alt="Haltestellen-Säule kompakt">
 
 ---
 
@@ -322,7 +329,7 @@ stele_compact: false         # true = nur LED-Zeilen
 | `stele_once` | `fill` = jede Linie zuerst einmal, `only` = jede Linie nur einmal | leer |
 | `stele_lines` | Text der Linien-Zeile im Kopf, z. B. `"27,41,43"` | automatisch |
 | `stele_compact` | nur LED-Zeilen, ohne Kopf und Logo | `false` |
-| `stele_footer_image` | eigenes Bild unten rechts statt Linz AG Logo | Logo |
+| `stele_footer_image` | eigenes Bild unten rechts statt „Datenquelle: linzag.at“ | – |
 </details>
 
 ---
@@ -348,6 +355,12 @@ Nach dem Update auf Version 2.2 oder neuer muss Home Assistant einmal neu gestar
 </details>
 
 <details>
+<summary><b>Früher hieß das Projekt „Linz Linien Abfahrtsmonitor“ – muss ich etwas tun?</b></summary>
+
+Nein. Seit Version 3.0 heißt es „Abfahrtsmonitor Linz“, das Repository liegt unter `irmscher123/abfahrtsmonitor-linz`. Der alte Link leitet automatisch weiter, Haltestellen, Sensoren und Karten bleiben unverändert. Wer mag, trägt in HACS unter **Benutzerdefinierte Repositories** die neue Adresse ein.
+</details>
+
+<details>
 <summary><b>Die Karte zeigt keine Abfahrten</b></summary>
 
 Im Editor muss der Sensor **„Nächste Abfahrt“** gewählt sein – nicht „Abfahrt 2“ bis „Abfahrt 5“. Sind Linien- oder Richtungsfilter gesetzt, alle Markierungen entfernen.
@@ -358,6 +371,24 @@ Im Editor muss der Sensor **„Nächste Abfahrt“** gewählt sein – nicht „
 
 Diese bitte unter **Einstellungen → Dashboards → Ressourcen** entfernen. Die kombinierte Karte ersetzt sie und wird automatisch geladen.
 </details>
+
+---
+
+## Rechtliches
+
+**Inoffizielles Projekt.** Der Abfahrtsmonitor Linz ist ein privates Hobbyprojekt. Er wird weder von der LINZ AG noch von der LINZ LINIEN GmbH betrieben, unterstützt oder geprüft und steht in keiner Verbindung zu ihnen.
+
+**Datenquelle.** Haltestellen, Abfahrten, Verspätungen und Hinweise stammen von der LINZ AG ([linzag.at](https://www.linzag.at)). Die Integration fragt sie direkt von deinem Home Assistant aus ab (alle 60 Sekunden pro Haltestelle) und zeigt sie unverändert an. Für die Nutzung der Daten gelten die Bedingungen der LINZ AG. Bitte das Abfrage-Intervall nicht verkürzen, damit die Server der LINZ AG nicht unnötig belastet werden.
+
+**Keine Gewähr.** Alle Angaben ohne Gewähr. Maßgeblich sind die offiziellen Fahrpläne und Auskünfte der LINZ AG. Für verpasste Verbindungen, falsche oder fehlende Daten und Ausfälle der Datenquelle wird keine Haftung übernommen. Die Nutzung erfolgt auf eigenes Risiko.
+
+**Marken.** „LINZ AG“, „LINZ AG LINIEN“ und die zugehörigen Logos sind Marken der LINZ AG. Sie werden hier nur verwendet, um die Herkunft der Daten zu nennen. Dieses Projekt verwendet keine Logos der LINZ AG. Weitere genannte Namen (z. B. Home Assistant, HACS) gehören ihren jeweiligen Inhabern.
+
+**Eigene Gestaltung.** Logo, Symbol und die LED-Schrift „Linz Dot 13“ wurden für dieses Projekt selbst gestaltet. Das H-Haltestellenschild entspricht dem allgemeinen Verkehrszeichen „Haltestelle“ nach der österreichischen StVO.
+
+**Lizenz.** Programmcode, Logo und die Schrift „Linz Dot 13“ stehen unter der [MIT-Lizenz](LICENSE). Sie gilt nicht für die Daten der LINZ AG und nicht für Marken Dritter.
+
+**Datenschutz.** Die Integration sammelt keine Daten und sendet nichts an den Entwickler. Es gibt nur Anfragen von deinem Home Assistant an linzag.at (Haltestellensuche und Abfahrten). Dabei sieht die LINZ AG, wie bei jedem Webseitenaufruf, die IP-Adresse deines Anschlusses. Für die Temperatur im LED-Fenster fragt Home Assistant zusätzlich den Wetterdienst Open-Meteo mit den ungefähren Koordinaten der Haltestelle ab (Wetterdaten: [Open-Meteo.com](https://open-meteo.com), Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Die Karte lädt ihre Schrift (Standard „Exo 2“, bei der LED-Wall im Stil „Klassisch“ „DotGothic16“) im Browser von Google Fonts. Wer das nicht möchte, trägt im Karten-Editor unter „Schriftart“ eine Systemschrift wie Arial ein.
 
 ---
 

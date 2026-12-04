@@ -46,10 +46,9 @@ const STANDARD_ROUTES = {
   '108': ['Simonystraße', 'Lunzerstraße Ost']
 };
 
-/* --- EIGENE DATEIEN (Logo, Schrift) liegen neben dieser Datei --- */
-const LINZ_ASSET_BASE = (() => {
-  try { return new URL(".", document.currentScript.src).href; } catch (e) { return "/linz_ag_monitor/"; }
-})();
+
+/* Haltestellen-Schild (österreichisches Verkehrszeichen „Haltestelle“), selbst gezeichnet – kein Nachladen von fremden Servern */
+const STOP_SIGN = "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23ffd21f' stroke='%23008c4a' stroke-width='9'/%3E%3Cpath d='M31 24h11v21h16V24h11v52H58V55H42v21H31z' fill='%23008c4a'/%3E%3C/svg%3E";
 
 // LED-Raster der Haltestellen-Säule: 24 Zeichen, Zeichenfeld 10 x 16 Punkte, Glyphe 8 x 14 Punkte
 const STELE_COLS = 24;
@@ -516,7 +515,7 @@ class LinzMonitorIrmscherEditorV11 extends HTMLElement {
           <input id="stele_lines" class="std-input" type="text" value="${this._config.stele_lines || ''}" placeholder="z.B. 27,41,43">
         </div>
         <div class="form-row">
-          <label>🖼️ Bild unten rechts (URL, leer = Linz AG Linien Logo)</label>
+          <label>🖼️ Eigenes Bild unten rechts (URL, leer = Hinweis „Datenquelle: linzag.at“)</label>
           <input id="stele_footer_image" class="std-input" type="text" value="${this._config.stele_footer_image || ''}" placeholder="https://… oder /local/…">
         </div>
         <div class="hint-text">Tipp: „Anzahl der Zeilen“ auf 3 oder 4 stellen – wie an der echten Haltestelle. Jede Zeile hat 24 Felder: Linie (1-3), Zusatz (4), Ziel/Info (6-21), Minuten (22-24, max. 99).</div>
@@ -1202,7 +1201,7 @@ class LinzMonitorCombined extends HTMLElement {
         </style>
         <ha-card>
           <div class="header-box">
-            <img class="stop-logo" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png">
+            <img class="stop-logo" src="${STOP_SIGN}">
             <div class="stop-title" id="maxi-title"></div>
           </div>
           <div class="rows-container" id="maxi-list"></div>
@@ -1383,7 +1382,7 @@ class LinzMonitorCombined extends HTMLElement {
         </style>
         <ha-card>
           <div class="title-area">
-            <img class="title-icon" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png">
+            <img class="title-icon" src="${STOP_SIGN}">
             <span class="stop-name" id="midi-title"></span>
           </div>
           <table><tbody id="midi-list"></tbody></table>
@@ -1431,7 +1430,7 @@ class LinzMonitorCombined extends HTMLElement {
       const delayText = !isCancelled ? this._delayTag(d, "delay-red") : "";
 
       if (isCancelled) setTime(`<span style="text-decoration: line-through; color: #ff5252; opacity: 0.9;">${d.scheduled}</span>`);
-      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="https://www.irmscher.at/linzag/linzlinien-z.png" style="width:22px;height:22px;object-fit:contain;"></div>`);
+      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="${STOP_SIGN}" alt="jetzt" title="Abfahrt jetzt" style="width:22px;height:22px;object-fit:contain;"></div>`);
       else if (this._config.time_format === "absolute" || d.isGone || d.countdown >= 45) setTime(`${delayText}${d.scheduled}`);
       else setTime(`${delayText}${d.countdown}<span style="font-size:${TIME_S-3}px;opacity:0.6;margin-left:2px">Min</span>`);
 
@@ -1539,7 +1538,7 @@ class LinzMonitorCombined extends HTMLElement {
         </style>
         <ha-card>
           <div class="title-area">
-            <img class="title-icon" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png">
+            <img class="title-icon" src="${STOP_SIGN}">
             <span class="stop-name" id="mini-title"></span>
           </div>
           <table><tbody id="mini-list"></tbody></table>
@@ -1588,7 +1587,7 @@ class LinzMonitorCombined extends HTMLElement {
       const delayText = !isCancelled ? this._delayTag(d, "delay-red") : "";
 
       if (isCancelled) setTime(`<span style="text-decoration: line-through; color: #ff5252; opacity: 0.9;">${d.scheduled}</span>`);
-      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="https://www.irmscher.at/linzag/linzlinien-z.png" style="width:${Math.round(B_SIZE*0.8)}px;height:${Math.round(B_SIZE*0.8)}px;object-fit:contain;"></div>`);
+      else if (isNow) setTime(`<div style="display:flex;justify-content:flex-end;"><img src="${STOP_SIGN}" alt="jetzt" title="Abfahrt jetzt" style="width:${Math.round(B_SIZE*0.8)}px;height:${Math.round(B_SIZE*0.8)}px;object-fit:contain;"></div>`);
       else if (this._config.time_format === "absolute" || d.isGone || d.countdown >= 45) setTime(`${delayText}${d.scheduled}`);
       else setTime(`${delayText}${d.countdown}`);
 
@@ -1657,7 +1656,7 @@ class LinzMonitorCombined extends HTMLElement {
   }
 
   /* ==================================================================================
-     RENDER: HALTESTELLEN-SÄULE (Nachbau der Linz AG Anzeige an der Haltestelle)
+     RENDER: HALTESTELLEN-SÄULE (im Stil der Anzeigen an Linzer Haltestellen)
      Nur die Tafel selbst – ohne Mast, ohne Kartenhintergrund.
      ================================================================================== */
   _renderStele(state, departures) {
@@ -1728,6 +1727,7 @@ class LinzMonitorCombined extends HTMLElement {
           .st-foot { position: relative; margin-top: 6cqw; min-height: 10cqw; display: flex; justify-content: flex-end; align-items: flex-end; }
           .st-foot img { width: 62%; max-height: 18cqw; object-fit: contain; object-position: right bottom; display: block; }
           .st-clock { position: absolute; left: 0; bottom: 0; font-size: 3.6cqw; color: #8a8d8f; font-variant-numeric: tabular-nums; }
+          .st-source { font-size: 3.6cqw; color: #8a8d8f; line-height: 1; }
         </style>
         <ha-card class="st-card">
           <div class="st-wrap${compact ? " st-compact" : ""}">
@@ -1743,7 +1743,7 @@ class LinzMonitorCombined extends HTMLElement {
               <div class="st-rows" id="st-rows"></div>
               ${compact ? `` : `
               <div class="st-foot">
-                <img src="${esc(this._config.stele_footer_image || (LINZ_ASSET_BASE + "linzag-linien.png"))}" alt="Linz AG Linien">
+                ${this._config.stele_footer_image ? `<img src="${esc(this._config.stele_footer_image)}" alt="">` : `<div class="st-source">Datenquelle: linzag.at</div>`}
                 ${this._config.stele_clock !== false && this._config.stele_info_row !== true ? `<div class="st-clock" id="clock"></div>` : ``}
               </div>`}
             </div>
@@ -2033,7 +2033,7 @@ class LinzMonitorCombined extends HTMLElement {
           <div class="lw-wrap">
             <div class="lw-bar"></div>
             <div class="lw-inner">
-              <div class="lw-head"><div class="lw-name"><img class="lw-logo" alt="" src="https://www.irmscher.at/linzag/logos/Haltestelle-Logo.png"><div class="lw-title" id="lw-title"></div></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
+              <div class="lw-head"><div class="lw-name"><img class="lw-logo" alt="" src="${STOP_SIGN}"><div class="lw-title" id="lw-title"></div></div>${c.led_clock !== false ? `<div class="lw-clockbox"><canvas id="lw-clock" width="44" height="14"></canvas></div>` : ``}</div>
               <div class="lw-labels">
                 <span style="left:0">Linie</span>
                 <span style="left:calc(0.7cqw + ${pct(LW_PAD + G.destX - 1.5)})">Ziel</span>
@@ -2570,7 +2570,7 @@ if (!customElements.get("linz-monitor-combined")) {
 window.customCards = window.customCards || [];
 if (!window.customCards.some(c => c.type === "linz-monitor-combined")) window.customCards.push({
   type: "linz-monitor-combined",
-  name: "LinzAG Linien Monitor",
+  name: "Abfahrtsmonitor Linz",
   description: "Maxi, Midi, Mini, LED Wall und Haltestellen-Säule in einer Karte.",
   preview: true
 });

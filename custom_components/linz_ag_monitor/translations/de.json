@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Linz AG Haltestelle",
+        "title": "Abfahrtsmonitor Linz – Haltestelle",
         "description": "Wie moechtest du nach deiner Haltestelle suchen?",
         "menu_options": {
           "text_search": "Suche nach Name (Text)",

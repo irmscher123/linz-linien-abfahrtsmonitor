@@ -1,8 +1,8 @@
 {
   "domain": "linz_ag_monitor",
-  "name": "Linz AG Monitor",
-  "version": "2.5.2",
-  "documentation": "https://github.com/irmscher123/linz-linien-abfahrtsmonitor",
+  "name": "Abfahrtsmonitor Linz",
+  "version": "3.0.0",
+  "documentation": "https://github.com/irmscher123/abfahrtsmonitor-linz",
   "dependencies": [
     "frontend",
     "http"

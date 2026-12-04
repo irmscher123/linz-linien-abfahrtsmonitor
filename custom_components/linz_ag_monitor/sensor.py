@@ -280,7 +280,7 @@ class LinzAGDepartureSensor(CoordinatorEntity, SensorEntity):
         self._attr_device_info = {
             "identifiers": {("linz_ag_monitor", stop_id)},
             "name": name,
-            "manufacturer": "Linz AG Monitor",
+            "manufacturer": "Abfahrtsmonitor (inoffiziell)",
             "model": "Haltestelle"
         }
         
@@ -293,6 +293,8 @@ class LinzAGDepartureSensor(CoordinatorEntity, SensorEntity):
             
         self._attr_unique_id = f"linz_ag_{stop_id}_{entry_id}_{index}"
         self._attr_icon = "mdi:tram"
+        # Herkunft der Daten (wird in Home Assistant bei der Entität angezeigt)
+        self._attr_attribution = "Datenquelle: LINZ AG (linzag.at)"
 
     @property
     def native_value(self):
